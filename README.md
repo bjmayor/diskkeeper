@@ -12,6 +12,10 @@ SwiftUI 原生应用，macOS 15+，Apple 芯片和 Intel 通用。界面 10 种�
 
 到 [Releases](https://github.com/bjmayor/diskkeeper/releases) 下载 `DiskKeeper-<版本>-macos-universal.dmg`，打开后把 DiskKeeper 拖进"应用程序"。已用 Developer ID 签名并经苹果公证，可以直接打开。
 
+也可以用 Homebrew：`brew install --cask bjmayor/tap/diskkeeper`
+
+（发新版后记得更新 [bjmayor/homebrew-tap](https://github.com/bjmayor/homebrew-tap) 里 `Casks/diskkeeper.rb` 的版本号和 sha256。）
+
 ## 功能
 
 - **磁盘构成环形图**：应用、应用数据、聊天、媒体、文稿、开发、缓存、其他、系统数据，一眼看出空间去哪了。
@@ -71,6 +75,8 @@ SwiftUI, macOS 15+, universal (Apple silicon + Intel). The UI is available in 10
 ### Download
 
 Get `DiskKeeper-<version>-macos-universal.dmg` from [Releases](https://github.com/bjmayor/diskkeeper/releases) and drag DiskKeeper into Applications. It is signed with Developer ID and notarized by Apple.
+
+Or with Homebrew: `brew install --cask bjmayor/tap/diskkeeper`
 
 ### Features
 
