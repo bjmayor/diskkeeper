@@ -1,0 +1,5 @@
+{
+ "R-NEW":{"identifier":"R-NEW","version":"26.1","build":"23B86","platformIdentifier":"com.apple.platform.iphonesimulator","runtimeIdentifier":"com.apple.CoreSimulator.SimRuntime.iOS-26-1","sizeBytes":8344869917,"deletable":true},
+ "R-OLD":{"identifier":"R-OLD","version":"18.5","build":"22F77","platformIdentifier":"com.apple.platform.iphonesimulator","runtimeIdentifier":"com.apple.CoreSimulator.SimRuntime.iOS-18-5","sizeBytes":7000000000,"deletable":true},
+ "R-WATCH":{"identifier":"R-WATCH","version":"26.1","build":"23S1","platformIdentifier":"com.apple.platform.watchsimulator","runtimeIdentifier":"com.apple.CoreSimulator.SimRuntime.watchOS-26-1","sizeBytes":4000000000,"deletable":true}
+}

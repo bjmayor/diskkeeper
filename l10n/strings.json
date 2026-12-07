@@ -1,0 +1,2544 @@
+[
+ {
+  "key": " (older than %@)",
+  "en": " (older than {period})",
+  "zh": "（{period}以前）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "%@ can be safely freed",
+  "en": "{Bytes.format(model.safeBytes)} can be safely freed",
+  "zh": "可安全释放 {Bytes.format(model.safeBytes)}",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "%@ copies selected",
+  "en": "{model.duplicateRemoval.count} copies selected",
+  "zh": "已选 {model.duplicateRemoval.count} 个副本",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "%@ days",
+  "en": "{days} days",
+  "zh": "{days} 天",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "%@ days ago",
+  "en": "{Int(days)} days ago",
+  "zh": "{Int(days)} 天前",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "%@ entries",
+  "en": "{idle.count} entries",
+  "zh": "{idle.count} 条",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "%@ entries could not be removed (%@)",
+  "en": "{failures.count} entries could not be removed ({names})",
+  "zh": "{failures.count} 项没删掉（{names}）",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "%@ files could not be removed",
+  "en": "{failures} files could not be removed",
+  "zh": "{failures} 个文件没删掉",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "%@ free of %@",
+  "en": "{Bytes.format(space.availableForImportantUsage)} free of {Bytes.format(space.total)}",
+  "zh": "可用 {Bytes.format(space.availableForImportantUsage)} / 共 {Bytes.format(space.total)}",
+  "files": [
+   "Sources/DiskKeeper/Views/ContentView.swift"
+  ]
+ },
+ {
+  "key": "%@ in total; keeps the last %@",
+  "en": "{Bytes.format(total.bytes)} in total; keeps the last {period}",
+  "zh": "共 {Bytes.format(total.bytes)}，只保留最近{period}的",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "%@ is explained below. The other %@ is macOS internals, other users’ files, simulator images and places that couldn’t be read.",
+  "en": "{Bytes.format(explained)} is explained below. The other {Bytes.format(max(0, total - explained))} is macOS internals, other users’ files, simulator images and places that couldn’t be read.",
+  "zh": "下面列出能说清楚的 {Bytes.format(explained)}。其余 {Bytes.format(max(0, total - explained))} 是 macOS 内部数据、其他用户的文件、模拟器系统镜像等，以及没有权限读取的部分。",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "%@ items cleaned",
+  "en": "{report.succeededCount} items cleaned",
+  "zh": "成功 {report.succeededCount} 项",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "%@ months",
+  "en": "{months} months",
+  "zh": "{months} 个月",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "%@ months ago",
+  "en": "{Int(days / 30)} months ago",
+  "zh": "{Int(days / 30)} 个月前",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "%@ more moved to the Trash — empty the Trash to free it",
+  "en": "{Bytes.format(report.trashedBytes)} more moved to the Trash — empty the Trash to free it",
+  "zh": "另有 {Bytes.format(report.trashedBytes)} 已移到废纸篓，清空废纸篓后才会释放",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "%@ of %@ in use",
+  "en": "{Bytes.format(swap.used)} of {Bytes.format(swap.total)} in use",
+  "zh": "当前已用 {Bytes.format(swap.used)} / {Bytes.format(swap.total)}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "%@ of them are not marked Safe — make sure you read their notes.",
+  "en": "{risky} of them are not marked Safe — make sure you read their notes.",
+  "zh": "其中 {risky} 项不是“安全”级，请确认已看过说明。",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "%@ places couldn’t be read and count as system data",
+  "en": "{unreadable} places couldn’t be read and count as system data",
+  "zh": "有 {unreadable} 处没有权限读取，算进了系统数据",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "%@ ready to clean",
+  "en": "{Bytes.format(bytes)} ready to clean",
+  "zh": "可以清理 {Bytes.format(bytes)}",
+  "files": [
+   "Sources/DiskKeeper/AutoCleaning.swift"
+  ]
+ },
+ {
+  "key": "%@ selected",
+  "en": "{count} selected",
+  "zh": "已选 {count} 项",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "%@ succeeded, %@ failed · estimated %@",
+  "en": "{report.succeededCount} succeeded, {report.failedCount} failed · estimated {Bytes.format(report.estimatedBytes)}",
+  "zh": "成功 {report.succeededCount} 项，失败 {report.failedCount} 项 · 预计 {Bytes.format(report.estimatedBytes)}",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "%@ weeks ago",
+  "en": "{Int(days / 7)} weeks ago",
+  "zh": "{Int(days / 7)} 周前",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "%@ years",
+  "en": "{years} years",
+  "zh": "{years} 年",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "%@ years ago",
+  "en": "{Int(days / 365)} years ago",
+  "zh": "{Int(days / 365)} 年前",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "1 month",
+  "en": "1 month",
+  "zh": "1 个月",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift",
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "1 year",
+  "en": "1 year",
+  "zh": "1 年",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift",
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "3 months",
+  "en": "3 months",
+  "zh": "3 个月",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "6 months",
+  "en": "6 months",
+  "zh": "6 个月",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "A newer OS version exists for this device model",
+  "en": "A newer OS version exists for this device model",
+  "zh": "同型号已有更新的系统版本",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DeviceSupportRule.swift"
+  ]
+ },
+ {
+  "key": "A newer backup of this device exists",
+  "en": "A newer backup of this device exists",
+  "zh": "同一台设备有更新的备份",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "A newer runtime is installed",
+  "en": "A newer runtime is installed",
+  "zh": "同平台有更新的版本",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Add Folder…",
+  "en": "Add Folder…",
+  "zh": "添加文件夹…",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Alert when free space drops below %@ GB",
+  "en": "Alert when free space drops below {model.lowSpaceThresholdGB} GB",
+  "zh": "可用空间低于 {model.lowSpaceThresholdGB} GB 时提醒",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "All Go dependencies must be re-downloaded",
+  "en": "All Go dependencies must be re-downloaded",
+  "zh": "所有 Go 项目的依赖要重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "All caches and logs that rebuild automatically. Click to review and confirm.",
+  "en": "All caches and logs that rebuild automatically. Click to review and confirm.",
+  "zh": "都是可自动重建的缓存和日志。点这里查看并确认。",
+  "files": [
+   "Sources/DiskKeeper/AutoCleaning.swift"
+  ]
+ },
+ {
+  "key": "All of them are rebuilt automatically.",
+  "en": "All of them are rebuilt automatically.",
+  "zh": "都是可自动重建的内容。",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "An identical copy is kept",
+  "en": "An identical copy is kept",
+  "zh": "内容相同的另一份会保留",
+  "files": [
+   "Sources/DiskKeeperCore/Duplicates.swift"
+  ]
+ },
+ {
+  "key": "Analyzing %@%%",
+  "en": "Analyzing {Int(progress * 100)}%",
+  "zh": "分析中 {Int(progress * 100)}%",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Analyzing the whole disk, about a minute…",
+  "en": "Analyzing the whole disk, about a minute…",
+  "zh": "正在分析整块磁盘，大约一分钟…",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Analyzing the whole disk…",
+  "en": "Analyzing the whole disk…",
+  "zh": "正在分析整块磁盘…",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Anonymous volume, usually left behind by a removed container",
+  "en": "Anonymous volume, usually left behind by a removed container",
+  "zh": "匿名卷，通常是删容器时遗留的",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "App caches",
+  "en": "App caches",
+  "zh": "应用缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "App data",
+  "en": "App data",
+  "zh": "应用数据",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "App temporary files",
+  "en": "App temporary files",
+  "zh": "应用临时文件",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Apps",
+  "en": "Apps",
+  "zh": "应用",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Apps rebuild them; quit running apps first for best results",
+  "en": "Apps rebuild them; quit running apps first for best results",
+  "zh": "应用会按需重建；正在运行的应用最好先退出",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Apps: %@",
+  "en": "Apps: {list}",
+  "zh": "装了 {list}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Archives",
+  "en": "Archives",
+  "zh": "Archives 归档",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "At least one copy of each file is kept. Space is freed when you empty the Trash.",
+  "en": "At least one copy of each file is kept. Space is freed when you empty the Trash.",
+  "zh": "每组都会保留至少一份。清空废纸篓后才真正释放空间。",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "At this pace, below %@ in about %@ days",
+  "en": "At this pace, below {threshold} in about {Int(days.rounded())} days",
+  "zh": "按现在的速度，约 {Int(days.rounded())} 天后低于 {threshold}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Auto · Low space",
+  "en": "Auto · Low space",
+  "zh": "自动 · 空间不足",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Auto · Weekly",
+  "en": "Auto · Weekly",
+  "zh": "自动 · 每周",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Automatic cleanup",
+  "en": "Automatic cleanup",
+  "zh": "自动清理",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Backed up ",
+  "en": "Backed up ",
+  "zh": "备份于 ",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Below %@ now",
+  "en": "Below {threshold} now",
+  "zh": "已低于 {threshold}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Build cache",
+  "en": "Build cache",
+  "zh": "构建缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Bun cache",
+  "en": "Bun cache",
+  "zh": "Bun 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "CLI tool caches (~/.cache)",
+  "en": "CLI tool caches (~/.cache)",
+  "zh": "命令行工具缓存（~/.cache）",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Cache",
+  "en": "Cache",
+  "zh": "缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Caches",
+  "en": "Caches",
+  "zh": "缓存与垃圾",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Caches & Junk",
+  "en": "Caches & Junk",
+  "zh": "缓存与垃圾",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Caches & logs",
+  "en": "Caches & logs",
+  "zh": "缓存与日志",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Caches and logs cleaned: %@.",
+  "en": "Caches and logs cleaned: {report.succeededCount}.",
+  "zh": "缓存和日志已清理：{report.succeededCount} 项。",
+  "files": [
+   "Sources/DiskKeeper/AutoCleaning.swift"
+  ]
+ },
+ {
+  "key": "Caches of CLI tools; may include downloaded models / runtimes",
+  "en": "Caches of CLI tools; may include downloaded models / runtimes",
+  "zh": "各种命令行工具的缓存，可能包括下载的模型 / 运行时",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Caches, logs and build products that rebuild themselves · %@ items",
+  "en": "Caches, logs and build products that rebuild themselves · {model.safeItems.count} items",
+  "zh": "缓存、日志、构建产物等，都会自动重建 · {model.safeItems.count} 项",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Cancel",
+  "en": "Cancel",
+  "zh": "取消",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Cannot be recovered after emptying",
+  "en": "Cannot be recovered after emptying",
+  "zh": "清空后无法找回",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Cargo cache",
+  "en": "Cargo cache",
+  "zh": "Cargo 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Caution",
+  "en": "Caution",
+  "zh": "谨慎",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Chat images",
+  "en": "Chat images",
+  "zh": "聊天图片",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Chat media",
+  "en": "Chat media",
+  "zh": "聊天媒体",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Chat videos",
+  "en": "Chat videos",
+  "zh": "聊天视频",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Check Again",
+  "en": "Check Again",
+  "zh": "已授权，重新检查",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Clean",
+  "en": "Clean",
+  "zh": "清理",
+  "files": [
+   "Sources/DiskKeeper/Views/ContentView.swift",
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Clean %@",
+  "en": "Clean {Bytes.format(chosenBytes)}",
+  "zh": "清理 {Bytes.format(chosenBytes)}",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Clean %@ items and free about %@?",
+  "en": "Clean {count} items and free about {Bytes.format(bytes)}?",
+  "zh": "清理 {count} 项，预计释放 {Bytes.format(bytes)}？",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Clean up once a week",
+  "en": "Clean up once a week",
+  "zh": "每周自动清理一次",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Clean up when free space drops below %@ GB",
+  "en": "Clean up when free space drops below {model.lowSpaceThresholdGB} GB",
+  "zh": "空间低于 {model.lowSpaceThresholdGB} GB 时自动清理",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Clean, then notify me",
+  "en": "Clean, then notify me",
+  "zh": "直接清理，完成后通知我",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Cleaned up automatically",
+  "en": "Cleaned up automatically",
+  "zh": "已自动清理",
+  "files": [
+   "Sources/DiskKeeper/AutoCleaning.swift"
+  ]
+ },
+ {
+  "key": "Cleaning…",
+  "en": "Cleaning…",
+  "zh": "正在清理…",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Click to scan",
+  "en": "Click to scan",
+  "zh": "点击查找",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Click “Open Settings”",
+  "en": "Click “Open Settings”",
+  "zh": "点“打开系统设置”",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Clone — no space saved",
+  "en": "Clone — no space saved",
+  "zh": "克隆，删了不省空间",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "CocoaPods cache",
+  "en": "CocoaPods cache",
+  "zh": "CocoaPods 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Command failed: %@",
+  "en": "Command failed: {output}",
+  "zh": "命令失败：{output}",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "Command not found: %@",
+  "en": "Command not found: {tool}",
+  "zh": "找不到命令 {tool}",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "Command timed out",
+  "en": "Command timed out",
+  "zh": "命令超时",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "Comparing %@%%",
+  "en": "Comparing {Int(progress * 100)}%",
+  "zh": "比对中 {Int(progress * 100)}%",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Copy Path",
+  "en": "Copy Path",
+  "zh": "拷贝路径",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Created %@",
+  "en": "Created {RelativeTime.describe(days: days)}",
+  "zh": "创建于 {RelativeTime.describe(days: days)}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Danger",
+  "en": "Danger",
+  "zh": "危险",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Dangling image",
+  "en": "Dangling image",
+  "zh": "悬空镜像",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Deletes this simulator and its app data; recreate it in Xcode if needed",
+  "en": "Deletes this simulator and its app data; recreate it in Xcode if needed",
+  "zh": "删除这台模拟器和里面的 App 数据；需要时在 Xcode 里重建",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Dependencies re-downloaded on next build",
+  "en": "Dependencies re-downloaded on next build",
+  "zh": "下次编译时重新下载依赖",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "DerivedData",
+  "en": "DerivedData",
+  "zh": "DerivedData",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Developer",
+  "en": "Developer",
+  "zh": "开发者",
+  "files": [
+   "Sources/DiskKeeper/Views/ContentView.swift",
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Diagnostic logs; no effect on use",
+  "en": "Diagnostic logs; no effect on use",
+  "zh": "运行日志，不影响使用",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Disk image uses %@",
+  "en": "Disk image uses {Bytes.format(size.bytes)}",
+  "zh": "虚拟磁盘实占 {Bytes.format(size.bytes)}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "DiskKeeper",
+  "en": "DiskKeeper",
+  "zh": "磁盘管家",
+  "files": [
+   "Sources/DiskKeeper/DiskKeeperApp.swift"
+  ]
+ },
+ {
+  "key": "DiskKeeper needs Full Disk Access to analyze Downloads, Documents, Desktop, messaging files, iPhone backups and the Trash. After that, no more one-by-one permission prompts.\n\nEverything is analyzed on this Mac. Nothing is uploaded.",
+  "en": "DiskKeeper needs Full Disk Access to analyze Downloads, Documents, Desktop, messaging files, iPhone backups and the Trash. After that, no more one-by-one permission prompts.\n\nEverything is analyzed on this Mac. Nothing is uploaded.",
+  "zh": "磁盘管家需要“完全磁盘访问权限”才能分析下载、文稿、桌面、聊天文件、iPhone 备份和废纸篓。授权后不会再一个个弹框询问。\n\n所有分析都在本机完成，不上传任何文件。",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Docker",
+  "en": "Docker",
+  "zh": "Docker",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift",
+   "Sources/DiskKeeperCore/Model.swift",
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Docker did not respond",
+  "en": "Docker did not respond",
+  "zh": "Docker 没有响应",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Docker is not installed",
+  "en": "Docker is not installed",
+  "zh": "没有安装 Docker",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Docker is not running",
+  "en": "Docker is not running",
+  "zh": "Docker 没有运行",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Docker may take a few minutes to return space",
+  "en": "Docker may take a few minutes to return space",
+  "zh": "Docker 回收空间可能要几分钟才体现出来",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Documentation cache",
+  "en": "Documentation cache",
+  "zh": "文档缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Documents & downloads",
+  "en": "Documents & downloads",
+  "zh": "文稿与下载",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Done",
+  "en": "Done",
+  "zh": "完成",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Downloaded again when updating",
+  "en": "Downloaded again when updating",
+  "zh": "更新时会重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Duplicate files",
+  "en": "Duplicate files",
+  "zh": "重复文件",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Duplicates",
+  "en": "Duplicates",
+  "zh": "重复文件",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Each Gradle version is re-downloaded (~150MB)",
+  "en": "Each Gradle version is re-downloaded (~150MB)",
+  "zh": "每个 Gradle 版本要重新下载（约 150MB）",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Erases its apps and data but keeps the device (some system data remains)",
+  "en": "Erases its apps and data but keeps the device (some system data remains)",
+  "zh": "抹掉里面的 App 和数据，设备保留（会剩一点系统数据）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Everything here rebuilds itself. Your files and settings are untouched.",
+  "en": "Everything here rebuilds itself. Your files and settings are untouched.",
+  "zh": "这些都是可以自动重建的内容，清掉不影响你的文件和设置。",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Files others sent you. Save anything you still need first",
+  "en": "Files others sent you. Save anything you still need first",
+  "zh": "别人发来的文件。还需要的请先另存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Find Duplicates",
+  "en": "Find Duplicates",
+  "zh": "查找重复文件",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Finds files with byte-for-byte identical content; APFS clones are flagged because deleting them saves nothing.",
+  "en": "Finds files with byte-for-byte identical content; APFS clones are flagged because deleting them saves nothing.",
+  "zh": "逐字节比对内容完全相同的文件；同一份数据的克隆副本会标出来，删了也不省空间。",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Free",
+  "en": "Free",
+  "zh": "可用",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Freed ",
+  "en": "Freed ",
+  "zh": "释放 ",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Freed %@ from caches and logs.",
+  "en": "Freed {Bytes.format(freed)} from caches and logs.",
+  "zh": "从缓存和日志中释放了 {Bytes.format(freed)}。",
+  "files": [
+   "Sources/DiskKeeper/AutoCleaning.swift"
+  ]
+ },
+ {
+  "key": "Freed when you restart. If it stays large, you often run many apps at once or RAM is tight",
+  "en": "Freed when you restart. If it stays large, you often run many apps at once or RAM is tight",
+  "zh": "重启电脑后会释放。如果一直很大，说明常同时开很多应用或内存偏小",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Full Disk Access is needed to see device backups",
+  "en": "Full Disk Access is needed to see device backups",
+  "zh": "需要“完全磁盘访问权限”才能查看设备备份",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Full Disk Access is needed to see this",
+  "en": "Full Disk Access is needed to see this",
+  "zh": "需要“完全磁盘访问权限”才能查看",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "Full in ~%@ days",
+  "en": "Full in ~{Int(days.rounded())} days",
+  "zh": "约 {Int(days.rounded())} 天后不够用",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Go build cache",
+  "en": "Go build cache",
+  "zh": "Go 编译缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Go module cache",
+  "en": "Go module cache",
+  "zh": "Go 模块缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Gradle caches",
+  "en": "Gradle caches",
+  "zh": "Gradle 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Gradle distributions",
+  "en": "Gradle distributions",
+  "zh": "Gradle 发行包",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Grant Full Disk Access to reveal more",
+  "en": "Grant Full Disk Access to reveal more",
+  "zh": "授予完全磁盘访问权限，让更多部分可见",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Grant Full Disk Access to see everything",
+  "en": "Grant Full Disk Access to see everything",
+  "zh": "授予“完全磁盘访问权限”，看清全部空间",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Grant access once, see your whole disk",
+  "en": "Grant access once, see your whole disk",
+  "zh": "授权一次，看清整块磁盘",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Grew most this week",
+  "en": "Grew most this week",
+  "zh": "本周增长最多",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift",
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "History",
+  "en": "History",
+  "zh": "清理历史",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Homebrew is not installed",
+  "en": "Homebrew is not installed",
+  "zh": "没有安装 Homebrew",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Homebrew old versions & downloads",
+  "en": "Homebrew old versions & downloads",
+  "zh": "Homebrew 旧版本和下载缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Hook environments reinstall on next commit",
+  "en": "Hook environments reinstall on next commit",
+  "zh": "下次提交时重新安装钩子环境",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "How",
+  "en": "How",
+  "zh": "方式",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Image %@",
+  "en": "Image {name}",
+  "zh": "镜像 {name}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Images %@",
+  "en": "Images {Bytes.format(images)}",
+  "zh": "镜像 {Bytes.format(images)}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "In %@",
+  "en": "In {folder}",
+  "zh": "在 {folder}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "In %@ · downloaded ",
+  "en": "In {root} · downloaded ",
+  "zh": "在 {root} · 下载于 ",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "In use. If you no longer need it, remove its containers / compose project first",
+  "en": "In use. If you no longer need it, remove its containers / compose project first",
+  "zh": "正在被容器使用。确定不要了，先删掉用它的容器 / compose 项目",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Info",
+  "en": "Info",
+  "zh": "仅查看",
+  "files": [
+   "Sources/DiskKeeper/Views/ContentView.swift"
+  ]
+ },
+ {
+  "key": "Installer packages for updates already applied",
+  "en": "Installer packages for updates already applied",
+  "zh": "已经装过的更新安装包",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Installers",
+  "en": "Installers",
+  "zh": "安装包",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Keep",
+  "en": "Keep",
+  "zh": "建议保留",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Keep images, videos and files from the last",
+  "en": "Keep images, videos and files from the last",
+  "zh": "图片、视频和文件只保留最近",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Large Files",
+  "en": "Large Files",
+  "zh": "大文件与安装包",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Large Files & Installers",
+  "en": "Large Files & Installers",
+  "zh": "大文件与安装包",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Large files",
+  "en": "Large files",
+  "zh": "大文件",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Large files & installers",
+  "en": "Large files & installers",
+  "zh": "大文件与安装包",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Lark / Feishu",
+  "en": "Lark / Feishu",
+  "zh": "飞书 / Lark",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Last booted ",
+  "en": "Last booted ",
+  "zh": "上次启动 ",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Last built ",
+  "en": "Last built ",
+  "zh": "最近构建 ",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
+  "key": "Last check: %@",
+  "en": "Last check: {last.formatted(date: .abbreviated, time: .shortened)}",
+  "zh": "上次检查：{last.formatted(date: .abbreviated, time: .shortened)}",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Learning your usage — forecast in about %@ days",
+  "en": "Learning your usage — forecast in about {remaining} days",
+  "zh": "正在了解你的用量，约 {remaining} 天后开始预测",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Logs",
+  "en": "Logs",
+  "zh": "日志",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift",
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Looking for things to clean…",
+  "en": "Looking for things to clean…",
+  "zh": "正在寻找可清理的内容…",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Macintosh HD",
+  "en": "Macintosh HD",
+  "zh": "Macintosh HD",
+  "files": [
+   "Sources/DiskKeeper/Views/ContentView.swift"
+  ]
+ },
+ {
+  "key": "May hold database data; deletion is permanent",
+  "en": "May hold database data; deletion is permanent",
+  "zh": "卷里可能是数据库等数据，删了无法恢复",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Menu bar & alerts",
+  "en": "Menu bar & alerts",
+  "zh": "常驻与提醒",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Message history is never touched",
+  "en": "Message history is never touched",
+  "zh": "聊天记录本身不会被删",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Messaging",
+  "en": "Messaging",
+  "zh": "聊天文件",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift",
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Messaging Files",
+  "en": "Messaging Files",
+  "zh": "聊天文件",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Messaging files",
+  "en": "Messaging files",
+  "zh": "聊天文件",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Modified",
+  "en": "Modified",
+  "zh": "最近修改",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/PathRule.swift"
+  ]
+ },
+ {
+  "key": "Modified ",
+  "en": "Modified ",
+  "zh": "修改于 ",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift",
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Moments, stickers and web caches; re-downloaded automatically",
+  "en": "Moments, stickers and web caches; re-downloaded automatically",
+  "zh": "朋友圈、表情、网页等缓存，会自动重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Move %@ duplicates to the Trash?",
+  "en": "Move {model.duplicateRemoval.count} duplicates to the Trash?",
+  "zh": "把 {model.duplicateRemoval.count} 个重复文件移到废纸篓？",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Move to Trash",
+  "en": "Move to Trash",
+  "zh": "移到废纸篓",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Moved to the Trash; space is freed when you empty it",
+  "en": "Moved to the Trash; space is freed when you empty it",
+  "zh": "移到废纸篓；清空废纸篓后才真正释放",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Must be pulled or rebuilt when needed again",
+  "en": "Must be pulled or rebuilt when needed again",
+  "zh": "需要时要重新拉取或构建",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Never booted",
+  "en": "Never booted",
+  "zh": "从没启动过",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Next build is slower",
+  "en": "Next build is slower",
+  "zh": "下次编译会慢一些",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "No cleanups yet",
+  "en": "No cleanups yet",
+  "zh": "还没有清理记录",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "No duplicates found",
+  "en": "No duplicates found",
+  "zh": "没有找到重复文件",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "No identical files in Downloads, Documents, Desktop, Movies, Pictures or Music",
+  "en": "No identical files in Downloads, Documents, Desktop, Movies, Pictures or Music",
+  "zh": "下载、文稿、桌面、影片、图片、音乐里都没有内容完全相同的文件",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "No longer exists",
+  "en": "No longer exists",
+  "zh": "已经不存在了",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "No permission to read. Grant Full Disk Access in System Settings",
+  "en": "No permission to read. Grant Full Disk Access in System Settings",
+  "zh": "没有权限读取，需要在系统设置里给“完全磁盘访问权限”",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/PathRule.swift"
+  ]
+ },
+ {
+  "key": "Not Now",
+  "en": "Not Now",
+  "zh": "先跳过",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Not needed after installing; download again if needed",
+  "en": "Not needed after installing; download again if needed",
+  "zh": "装完就用不到了；需要时可以重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Not used by any container",
+  "en": "Not used by any container",
+  "zh": "没有容器在用",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Notify me first and let me confirm",
+  "en": "Notify me first and let me confirm",
+  "zh": "先通知我，确认后再清",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Old device support files",
+  "en": "Old device support files",
+  "zh": "旧的设备支持文件",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DeviceSupportRule.swift"
+  ]
+ },
+ {
+  "key": "Old items will show as expired in chats; your message history is untouched",
+  "en": "Old items will show as expired in chats; your message history is untouched",
+  "zh": "删掉后聊天里这些旧内容会显示为已过期；聊天记录本身不受影响",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Old update packages",
+  "en": "Old update packages",
+  "zh": "旧更新包",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Only %@ left. %@ can be safely freed — click to review.",
+  "en": "Only {Bytes.format(available)} left. {Bytes.format(safe)} can be safely freed — click to review.",
+  "zh": "只剩 {Bytes.format(available)}。可以安全释放 {Bytes.format(safe)}，点这里查看。",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Only %@ left. Click to see what’s using it.",
+  "en": "Only {Bytes.format(available)} left. Click to see what’s using it.",
+  "zh": "只剩 {Bytes.format(available)}。点这里看看是什么占了空间。",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Only caches, logs and old update packages that rebuild automatically — never your files or chat photos, and nothing goes to the Trash. Caches of running apps are skipped. Does nothing if less than 500 MB can be freed. DiskKeeper must be running in the menu bar.",
+  "en": "Only caches, logs and old update packages that rebuild automatically — never your files or chat photos, and nothing goes to the Trash. Caches of running apps are skipped. Does nothing if less than 500 MB can be freed. DiskKeeper must be running in the menu bar.",
+  "zh": "只清能自动重建的缓存、日志和旧更新包；不会删你的文件、聊天图片，也不会移到废纸篓。正在运行的应用的缓存会跳过。可清的不到 500 MB 时不动手。需要磁盘管家在菜单栏常驻。",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Only matters when investigating past problems",
+  "en": "Only matters when investigating past problems",
+  "zh": "只影响排查历史问题",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Only needed to reinstall macOS; re-download from the App Store",
+  "en": "Only needed to reinstall macOS; re-download from the App Store",
+  "zh": "只在重装或升级系统时用到；可从 App Store 重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Open",
+  "en": "Open",
+  "zh": "打开",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Open DiskKeeper",
+  "en": "Open DiskKeeper",
+  "zh": "打开磁盘管家",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Open Settings",
+  "en": "Open Settings",
+  "zh": "打开系统设置",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Open Trash",
+  "en": "Open Trash",
+  "zh": "打开废纸篓",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Open at login (stays in the menu bar)",
+  "en": "Open at login (stays in the menu bar)",
+  "zh": "开机时启动（常驻菜单栏）",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Other user data",
+  "en": "Other user data",
+  "zh": "其他用户数据",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Otherwise iPhone backups, Mail, Messages attachments and the Trash can’t be read and end up as “System data”.",
+  "en": "Otherwise iPhone backups, Mail, Messages attachments and the Trash can’t be read and end up as “System data”.",
+  "zh": "否则 iPhone 备份、邮件、信息附件、废纸篓等读不到，会被算进“系统数据”。",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Outside the home folder",
+  "en": "Outside the home folder",
+  "zh": "不在用户目录内",
+  "files": [
+   "Sources/DiskKeeperCore/SafetyPolicy.swift"
+  ]
+ },
+ {
+  "key": "Overview",
+  "en": "Overview",
+  "zh": "概览",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Package manager caches",
+  "en": "Package manager caches",
+  "zh": "包管理缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Packages used by your projects are kept",
+  "en": "Packages used by your projects are kept",
+  "zh": "项目在用的包不受影响",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Partly unreadable",
+  "en": "Partly unreadable",
+  "zh": "部分无权限读取",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/PathRule.swift"
+  ]
+ },
+ {
+  "key": "Path escapes the home folder via a symlink",
+  "en": "Path escapes the home folder via a symlink",
+  "zh": "路径经符号链接指向用户目录之外",
+  "files": [
+   "Sources/DiskKeeperCore/SafetyPolicy.swift"
+  ]
+ },
+ {
+  "key": "Photos, video & music",
+  "en": "Photos, video & music",
+  "zh": "照片视频音乐",
+  "files": [
+   "Sources/DiskKeeperCore/DiskComposition.swift"
+  ]
+ },
+ {
+  "key": "Playwright browsers",
+  "en": "Playwright browsers",
+  "zh": "Playwright 浏览器",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Preview simulator data; rebuilt on the next preview",
+  "en": "Preview simulator data; rebuilt on the next preview",
+  "zh": "预览用的模拟器数据，下次预览自动重建",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Project %@",
+  "en": "Project {project}",
+  "zh": "项目 {project}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Project build artifacts",
+  "en": "Project build artifacts",
+  "zh": "项目构建产物",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift",
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
+  "key": "Project changed since the scan; skipped for safety",
+  "en": "Project changed since the scan; skipped for safety",
+  "zh": "扫描后项目结构变了，为安全起见跳过",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "Project folders (searched for build artifacts)",
+  "en": "Project folders (searched for build artifacts)",
+  "zh": "项目根目录（在这些目录下找构建产物）",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Projects",
+  "en": "Projects",
+  "zh": "项目与工具链",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Projects & Toolchains",
+  "en": "Projects & Toolchains",
+  "zh": "项目与工具链",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "Protected folder",
+  "en": "Protected folder",
+  "zh": "受保护的目录",
+  "files": [
+   "Sources/DiskKeeperCore/SafetyPolicy.swift"
+  ]
+ },
+ {
+  "key": "QQ",
+  "en": "QQ",
+  "zh": "QQ",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Quit",
+  "en": "Quit",
+  "zh": "退出",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Re-downloaded on next build",
+  "en": "Re-downloaded on next build",
+  "zh": "下次构建时重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Re-downloaded on next install",
+  "en": "Re-downloaded on next install",
+  "zh": "下次安装时重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Re-downloaded on next pod install",
+  "en": "Re-downloaded on next pod install",
+  "zh": "下次 pod install 重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Rebuilt automatically",
+  "en": "Rebuilt automatically",
+  "zh": "自动重建",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Received files",
+  "en": "Received files",
+  "zh": "收到的文件",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Reclaimable ",
+  "en": "Reclaimable ",
+  "zh": "可清理 ",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift",
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Regenerated on the next build",
+  "en": "Regenerated on the next build",
+  "zh": "下次构建时自动重新生成",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
+  "key": "Removed automatically when space runs low; or run tmutil deletelocalsnapshots / in Terminal",
+  "en": "Removed automatically when space runs low; or run tmutil deletelocalsnapshots / in Terminal",
+  "zh": "空间不足时系统会自动删除；也可在终端运行 tmutil deletelocalsnapshots /",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Removes outdated versions and downloaded bottles",
+  "en": "Removes outdated versions and downloaded bottles",
+  "zh": "删除已升级软件的旧版本和安装包缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Removes the container (volumes stay); compose can recreate it",
+  "en": "Removes the container (volumes stay); compose can recreate it",
+  "zh": "删除容器本身（卷保留）；compose 项目可用 up 重建",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Reopen DiskKeeper when asked",
+  "en": "Reopen DiskKeeper when asked",
+  "zh": "按提示重新打开磁盘管家",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Requires admin rights; macOS manages them",
+  "en": "Requires admin rights; macOS manages them",
+  "zh": "需要管理员权限，macOS 会自动管理",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Rescan",
+  "en": "Rescan",
+  "zh": "重新扫描",
+  "files": [
+   "Sources/DiskKeeper/DiskKeeperApp.swift",
+   "Sources/DiskKeeper/Views/ContentView.swift"
+  ]
+ },
+ {
+  "key": "Run playwright install again when needed",
+  "en": "Run playwright install again when needed",
+  "zh": "要用时得重新 playwright install",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Running apps need them; macOS clears some on restart",
+  "en": "Running apps need them; macOS clears some on restart",
+  "zh": "正在用的应用需要它们；重启后系统会清理一部分",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Running; shut it down before cleaning",
+  "en": "Running; shut it down before cleaning",
+  "zh": "正在运行，先关掉再清理",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Safe",
+  "en": "Safe",
+  "zh": "安全",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Save ",
+  "en": "Save ",
+  "zh": "可省 ",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift",
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Scan Again",
+  "en": "Scan Again",
+  "zh": "重新查找",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift"
+  ]
+ },
+ {
+  "key": "Scanning…",
+  "en": "Scanning…",
+  "zh": "扫描中…",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Select All",
+  "en": "Select All",
+  "zh": "全选",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Select None",
+  "en": "Select None",
+  "zh": "全不选",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Shared by all users and managed by macOS",
+  "en": "Shared by all users and managed by macOS",
+  "zh": "所有用户共用，归系统管理",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Show %@ More",
+  "en": "Show {items.count - Self.collapsedLimit} More",
+  "zh": "再显示 {items.count - Self.collapsedLimit} 项",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Show Less",
+  "en": "Show Less",
+  "zh": "收起",
+  "files": [
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Show in Finder",
+  "en": "Show in Finder",
+  "zh": "在 Finder 中显示",
+  "files": [
+   "Sources/DiskKeeper/Views/DuplicatesView.swift",
+   "Sources/DiskKeeper/Views/ItemListView.swift"
+  ]
+ },
+ {
+  "key": "Simulator caches",
+  "en": "Simulator caches",
+  "zh": "模拟器缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Simulator runtime %@",
+  "en": "Simulator runtime {name}",
+  "zh": "模拟器系统 {name}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Simulators",
+  "en": "Simulators",
+  "zh": "模拟器",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift",
+   "Sources/DiskKeeperCore/Model.swift",
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Simulators on this OS version stop working; re-download in Xcode settings if needed",
+  "en": "Simulators on this OS version stop working; re-download in Xcode settings if needed",
+  "zh": "用这个系统版本的模拟器将无法启动；需要时在 Xcode 设置里重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Skipped %@ (needs Full Disk Access)",
+  "en": "Skipped {skipped.joined(separator: \", \")} (needs Full Disk Access)",
+  "zh": "没有完全磁盘访问权限，跳过了 {skipped.joined(separator: \"、\")}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "Smart Clean",
+  "en": "Smart Clean",
+  "zh": "智能清理",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift",
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Smart Clean %@",
+  "en": "Smart Clean {Bytes.format(model.safeBytes)}",
+  "zh": "智能清理 {Bytes.format(model.safeBytes)}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Space has been stable lately",
+  "en": "Space has been stable lately",
+  "zh": "最近空间稳定，没有在减少",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Still in the cloud; re-downloaded when you open them",
+  "en": "Still in the cloud; re-downloaded when you open them",
+  "zh": "云端仍保留，需要时会重新下载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Stopped container %@",
+  "en": "Stopped container {container.Names}",
+  "zh": "已停止的容器 {container.Names}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Store is %@; actual savings will be smaller",
+  "en": "Store is {Bytes.format(size.bytes)}; actual savings will be smaller",
+  "zh": "仓库共 {Bytes.format(size.bytes)}，实际释放会少一些",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Swap (virtual memory)",
+  "en": "Swap (virtual memory)",
+  "zh": "交换文件（虚拟内存）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "SwiftUI Previews",
+  "en": "SwiftUI Previews",
+  "zh": "SwiftUI 预览",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "System & app caches",
+  "en": "System & app caches",
+  "zh": "系统与应用缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "System Data",
+  "en": "System Data",
+  "zh": "系统数据",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "System data",
+  "en": "System data",
+  "zh": "系统数据",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift",
+   "Sources/DiskKeeperCore/DiskComposition.swift",
+   "Sources/DiskKeeperCore/Model.swift",
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "System data: %@",
+  "en": "System data: {Bytes.format(total)}",
+  "zh": "系统数据共 {Bytes.format(total)}",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "System, boot and recovery volumes",
+  "en": "System, boot and recovery volumes",
+  "zh": "系统、启动和恢复分区",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "System-wide caches & logs",
+  "en": "System-wide caches & logs",
+  "zh": "系统级缓存与日志",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Telegram",
+  "en": "Telegram",
+  "zh": "Telegram",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "Temporary files and caches apps create while running",
+  "en": "Temporary files and caches apps create while running",
+  "zh": "应用运行时放的临时文件和缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "The newest local backup of this device; deleting leaves no local backup (iCloud backups unaffected)",
+  "en": "The newest local backup of this device; deleting leaves no local backup (iCloud backups unaffected)",
+  "zh": "这是这台设备最新的本地备份，删了就没有本地备份了（iCloud 备份不受影响）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "The next docker build re-creates these layers",
+  "en": "The next docker build re-creates these layers",
+  "zh": "下次 docker build 会重新拉取 / 构建这些层",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "The operating system; cannot and need not be cleaned",
+  "en": "The operating system; cannot and need not be cleaned",
+  "zh": "系统本身，不能也不需要清理",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Their OS runtimes are no longer installed",
+  "en": "Their OS runtimes are no longer installed",
+  "zh": "对应的系统版本已卸载",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "They can no longer boot; removing them has no downside",
+  "en": "They can no longer boot; removing them has no downside",
+  "zh": "已经无法启动，删了没有影响",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "This is a git repository root",
+  "en": "This is a git repository root",
+  "zh": "这是一个 git 仓库根目录",
+  "files": [
+   "Sources/DiskKeeperCore/SafetyPolicy.swift"
+  ]
+ },
+ {
+  "key": "This item is informational only",
+  "en": "This item is informational only",
+  "zh": "这一项只能查看，不能清理",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
+  "key": "Time Machine local snapshots (%@)",
+  "en": "Time Machine local snapshots ({count})",
+  "zh": "时间机器本地快照（{count} 个）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "Too close to the home folder",
+  "en": "Too close to the home folder",
+  "zh": "离用户目录太近",
+  "files": [
+   "Sources/DiskKeeperCore/SafetyPolicy.swift"
+  ]
+ },
+ {
+  "key": "Trash",
+  "en": "Trash",
+  "zh": "废纸篓",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Turn on DiskKeeper in the list",
+  "en": "Turn on DiskKeeper in the list",
+  "zh": "在列表里打开“磁盘管家”的开关",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "Unavailable simulators (%@)",
+  "en": "Unavailable simulators ({unavailable.count})",
+  "zh": "不可用的模拟器（{unavailable.count} 台）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Untagged old layers nobody uses",
+  "en": "Untagged old layers nobody uses",
+  "zh": "没有名字的旧层，没人用",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Used by %@",
+  "en": "Used by {namesEn}",
+  "zh": "被 {names} 使用",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Used by %@ container(s)",
+  "en": "Used by {links} container(s)",
+  "zh": "{links} 个容器在用",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Used recently; next build re-downloads / recompiles",
+  "en": "Used recently; next build re-downloads / recompiles",
+  "zh": "最近还在用，删了下次构建要重新下载 / 编译",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
+  "key": "Using about %@ a day",
+  "en": "Using about {Bytes.format(Int64(forecast.bytesPerDay))} a day",
+  "zh": "每天约用掉 {Bytes.format(Int64(forecast.bytesPerDay))}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Volume %@",
+  "en": "Volume {volume.Name}",
+  "zh": "卷 {volume.Name}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Volumes %@",
+  "en": "Volumes {Bytes.format(volumes)}",
+  "zh": "卷 {Bytes.format(volumes)}",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "WeChat",
+  "en": "WeChat",
+  "zh": "微信",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ChatAppRule.swift"
+  ]
+ },
+ {
+  "key": "What’s on your disk",
+  "en": "What’s on your disk",
+  "zh": "磁盘构成",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Where your space is going",
+  "en": "Where your space is going",
+  "zh": "空间去向",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Xcode",
+  "en": "Xcode",
+  "zh": "Xcode",
+  "files": [
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "Xcode build intermediates; regenerated on the next (slower) build",
+  "en": "Xcode build intermediates; regenerated on the next (slower) build",
+  "zh": "Xcode 编译中间产物；下次编译会重新生成，首次会慢一些",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "Xcode command line tools not found",
+  "en": "Xcode command line tools not found",
+  "zh": "没有找到 Xcode 命令行工具",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Xcode re-prepares it (a few minutes) if a device on this OS version connects again",
+  "en": "Xcode re-prepares it (a few minutes) if a device on this OS version connects again",
+  "zh": "再连接这个系统版本的设备时，Xcode 会重新准备（几分钟）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/DeviceSupportRule.swift"
+  ]
+ },
+ {
+  "key": "Yarn cache",
+  "en": "Yarn cache",
+  "zh": "Yarn 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "You can no longer export from or symbolicate with these archives",
+  "en": "You can no longer export from or symbolicate with these archives",
+  "zh": "删了就不能再用这个归档导出 / 符号化崩溃日志",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "You freed",
+  "en": "You freed",
+  "zh": "已释放",
+  "files": [
+   "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Your disk is almost full",
+  "en": "Your disk is almost full",
+  "zh": "磁盘空间不足",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "brew failed to run",
+  "en": "brew failed to run",
+  "zh": "brew 运行失败",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "free",
+  "en": "free",
+  "zh": "可用",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "free of %@",
+  "en": "free of {Bytes.format(space.total)}",
+  "zh": "可用 · 共 {Bytes.format(space.total)}",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "iOS firmware",
+  "en": "iOS firmware",
+  "zh": "iOS 固件",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "iPhone & iPad",
+  "en": "iPhone & iPad",
+  "zh": "iPhone 与 iPad",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift",
+   "Sources/DiskKeeperCore/Model.swift"
+  ]
+ },
+ {
+  "key": "iPhone / iPad backups",
+  "en": "iPhone / iPad backups",
+  "zh": "iPhone / iPad 备份",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "macOS does not report their size",
+  "en": "macOS does not report their size",
+  "zh": "大小系统不公开",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "macOS installer",
+  "en": "macOS installer",
+  "zh": "macOS 安装器",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/FileRules.swift"
+  ]
+ },
+ {
+  "key": "macOS itself",
+  "en": "macOS itself",
+  "zh": "macOS 系统",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "macOS moves memory to disk when RAM runs short",
+  "en": "macOS moves memory to disk when RAM runs short",
+  "zh": "内存不够用时，macOS 把内存内容暂存到磁盘",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/SystemDataRule.swift"
+  ]
+ },
+ {
+  "key": "npm cache",
+  "en": "npm cache",
+  "zh": "npm 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "of %@",
+  "en": "of {Bytes.format(space.total)}",
+  "zh": "共 {Bytes.format(space.total)}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "pip cache",
+  "en": "pip cache",
+  "zh": "pip 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "pnpm failed to run",
+  "en": "pnpm failed to run",
+  "zh": "pnpm 运行失败",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "pnpm is not installed",
+  "en": "pnpm is not installed",
+  "zh": "没有安装 pnpm",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "pnpm store (unreferenced packages only)",
+  "en": "pnpm store (unreferenced packages only)",
+  "zh": "pnpm 包仓库（只删没被引用的包）",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "pre-commit environments",
+  "en": "pre-commit environments",
+  "zh": "pre-commit 环境",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "today",
+  "en": "today",
+  "zh": "今天",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "uv cache",
+  "en": "uv cache",
+  "zh": "uv 缓存",
+  "files": [
+   "Sources/DiskKeeperCore/Catalog.swift"
+  ]
+ },
+ {
+  "key": "yesterday",
+  "en": "yesterday",
+  "zh": "昨天",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "“System Data” is the gray, unexplained part of macOS Storage settings. Most of it can’t be deleted directly, but knowing what it is tells you what to do.",
+  "en": "“System Data” is the gray, unexplained part of macOS Storage settings. Most of it can’t be deleted directly, but knowing what it is tells you what to do.",
+  "zh": "“系统数据”是 macOS 存储设置里那块说不清的灰色部分。这些大多不能直接删，但知道是什么，就知道该怎么办。",
+  "files": [
+   "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ }
+]

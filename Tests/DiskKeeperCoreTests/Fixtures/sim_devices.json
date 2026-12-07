@@ -1,0 +1,10 @@
+{"devices":{
+ "com.apple.CoreSimulator.SimRuntime.iOS-26-1":[
+  {"udid":"RECENT-1","name":"iPhone 17","state":"Shutdown","isAvailable":true,"dataPath":"/nonexistent/RECENT-1/data","dataPathSize":8300000000,"lastBootedAt":"2026-12-06T21:17:59Z"},
+  {"udid":"STALE-1","name":"Tingyi iPhone 17 Pro","state":"Shutdown","isAvailable":true,"dataPath":"/nonexistent/STALE-1/data","dataPathSize":2800000000,"lastBootedAt":"2026-10-01T03:38:25Z"},
+  {"udid":"NEVER-1","name":"iPad Air","state":"Shutdown","isAvailable":true,"dataPath":"/nonexistent/NEVER-1/data","dataPathSize":150000000},
+  {"udid":"BOOTED-1","name":"iPhone Air","state":"Booted","isAvailable":true,"dataPath":"/nonexistent/BOOTED-1/data","dataPathSize":6900000000,"lastBootedAt":"2026-12-07T01:00:00Z"}],
+ "com.apple.CoreSimulator.SimRuntime.iOS-17-5":[
+  {"udid":"GONE-1","name":"iPhone 15","state":"Shutdown","isAvailable":false,"dataPath":"/nonexistent/GONE-1/data","dataPathSize":1000000000},
+  {"udid":"GONE-2","name":"iPhone 15 Pro","state":"Shutdown","isAvailable":false,"dataPath":"/nonexistent/GONE-2/data","dataPathSize":500000000}]
+}}

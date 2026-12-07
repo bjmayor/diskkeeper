@@ -1,0 +1,17 @@
+{"Images":[
+ {"Containers":"1","CreatedSince":"3 weeks ago","ID":"sha256:aaa111","Repository":"mysql","Tag":"8.0","Size":"600MB","UniqueSize":"600MB"},
+ {"Containers":"0","CreatedSince":"2 months ago","ID":"sha256:bbb222","Repository":"shop-local-php","Tag":"20261113","Size":"737MB","UniqueSize":"737MB"},
+ {"Containers":"0","CreatedSince":"5 months ago","ID":"sha256:ccc333ccc333ccc333","Repository":"<none>","Tag":"<none>","Size":"1.2GB","UniqueSize":"1.2GB"}],
+ "Containers":[
+ {"ID":"c1","Names":"shop-mysql-1","Image":"mysql:8.0","State":"running","Status":"Up 9 days","Size":"128MB","Labels":"com.docker.compose.project=shop,com.docker.compose.service=mysql","Mounts":"shop_mysql-data,/host_mnt/Users/x/conf"},
+ {"ID":"c2","Names":"old-redis","Image":"redis","State":"exited","Status":"Exited (0) 3 weeks ago","Size":"5MB","Labels":"","Mounts":""}],
+ "Volumes":[
+ {"Name":"shop_mysql-data","Size":"63.73GB","Links":"1","Labels":"com.docker.compose.project=shop,com.docker.compose.volume=mysql-data"},
+ {"Name":"5476bb8bd2963c9c07b9fe485835933066a05cbf9fb7af182a5476bb8bd29631","Size":"215.2MB","Links":"0","Labels":""},
+ {"Name":"legacy_pgdata","Size":"2.5GB","Links":"0","Labels":"com.docker.compose.project=legacy"},
+ {"Name":"tiny","Size":"12kB","Links":"0","Labels":""}],
+ "BuildCache":[
+ {"ID":"b1","InUse":"false","Size":"3.5GB"},
+ {"ID":"b2","InUse":"true","Size":"400MB"},
+ {"ID":"b3","InUse":"false","Shared":"false","Size":"391MB"},
+ {"ID":"b4","InUse":"false","Shared":"true","Size":"2GB"}]}

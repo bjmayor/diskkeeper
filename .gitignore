@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+DerivedData/
+build/
+.DS_Store
+.build-setapp/
+scripts/local.env
