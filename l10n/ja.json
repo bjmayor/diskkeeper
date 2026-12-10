@@ -14,6 +14,7 @@
  "%@ months": "%@か月",
  "%@ months ago": "%@か月前",
  "%@ more moved to the Trash — empty the Trash to free it": "さらに %@ をゴミ箱に移動しました。ゴミ箱を空にすると解放されます",
+ "%@ more needs your review · largest: %@ %@ ›": "ほかに %@ は確認が必要です · 最大：%@ %@ ›",
  "%@ of %@ in use": "使用中 %@ / %@",
  "%@ of them are not marked Safe — make sure you read their notes.": "うち %@ 件は「安全」ではありません。説明を必ず確認してください。",
  "%@ places couldn’t be read and count as system data": "%@ か所を読み取れず、システムデータとして計上しています",

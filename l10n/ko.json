@@ -14,6 +14,7 @@
  "%@ months": "%@개월",
  "%@ months ago": "%@개월 전",
  "%@ more moved to the Trash — empty the Trash to free it": "%@는 휴지통으로 옮겼습니다. 휴지통을 비워야 공간이 확보됩니다",
+ "%@ more needs your review · largest: %@ %@ ›": "확인이 필요한 항목 %@ 더 있음 · 가장 큰 항목: %@ %@ ›",
  "%@ of %@ in use": "%2$@ 중 %1$@ 사용 중",
  "%@ of them are not marked Safe — make sure you read their notes.": "그중 %@개는 ‘안전’ 등급이 아닙니다. 설명을 꼭 확인하세요.",
  "%@ places couldn’t be read and count as system data": "읽을 수 없는 위치 %@곳이 시스템 데이터로 집계됨",

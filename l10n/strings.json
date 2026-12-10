@@ -120,6 +120,14 @@
   ]
  },
  {
+  "key": "%@ more needs your review · largest: %@ %@ ›",
+  "en": "{Bytes.format(model.reviewBytes)} more needs your review · largest: {largest.title.current} {Bytes.format(largest.bytes)} ›",
+  "zh": "另有 {Bytes.format(model.reviewBytes)} 需要你确认 · 最大：{largest.title.current} {Bytes.format(largest.bytes)} ›",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
   "key": "%@ of %@ in use",
   "en": "{Bytes.format(swap.used)} of {Bytes.format(swap.total)} in use",
   "zh": "当前已用 {Bytes.format(swap.used)} / {Bytes.format(swap.total)}",

@@ -21,7 +21,7 @@ import Testing
     }
 
     @Test func cleanupJumpDoesNotHideConsumption() throws {
-        // 每天少 2GB，第 5 天清理多出 40GB：消耗速度仍是 2GB/天
+        // 每天少 2GB，第 5 天清理多出 40GB（有清理记录）：消耗速度仍是 2GB/天
         var points: [SpacePoint] = []
         var available = 100 * gb
         for n in 0...10 {
@@ -29,9 +29,40 @@ import Testing
             points.append(SpacePoint(date: day(Double(10 - n)), available: available))
             available -= 2 * gb
         }
+        let cleanup = CleanReport(date: day(5.5), outcomes: [], estimatedBytes: 40 * gb, measuredFreedBytes: 40 * gb)
+        let forecast = try #require(Growth.forecast(points: points, available: points.last!.available,
+                                                    threshold: 30 * gb, cleanups: [cleanup], now: now))
+        #expect(abs(forecast.bytesPerDay - 2e9) < 1e6)
+    }
+
+    @Test func cleanupsOutsideTheWindowAreIgnored() throws {
+        let points = (0...10).map { SpacePoint(date: day(Double(10 - $0)), available: (100 - Int64($0) * 2) * gb) }
+        let before = CleanReport(date: day(11), outcomes: [], estimatedBytes: 0, measuredFreedBytes: 50 * gb)
+        let after = CleanReport(date: day(-1), outcomes: [], estimatedBytes: 0, measuredFreedBytes: 50 * gb)
+        let forecast = try #require(Growth.forecast(points: points, available: 80 * gb, threshold: 30 * gb,
+                                                    cleanups: [before, after], now: now))
+        #expect(abs(forecast.bytesPerDay - 2e9) < 1e6)
+    }
+
+    @Test func fluctuationDoesNotInflateRate() throws {
+        // swap / 可清除空间来回波动：每小时交替 -6GB、+5GB，净消耗每 2 小时 1GB = 12GB/天。
+        // 只看下降段会算成 6GB/小时 = 144GB/天。
+        var points: [SpacePoint] = []
+        var available = 500 * gb
+        for hour in 0...96 {
+            points.append(SpacePoint(date: day(Double(96 - hour) / 24), available: available))
+            available += hour.isMultiple(of: 2) ? -6 * gb : 5 * gb
+        }
         let forecast = try #require(Growth.forecast(points: points, available: points.last!.available,
                                                     threshold: 30 * gb, now: now))
-        #expect(abs(forecast.bytesPerDay - 2e9) < 1e6)
+        #expect(abs(forecast.bytesPerDay - 12e9) < 0.5e9)
+    }
+
+    @Test func growingFreeSpaceHasNoDeadline() throws {
+        let points = (0...5).map { SpacePoint(date: day(Double(5 - $0)), available: (100 + Int64($0)) * gb) }
+        let forecast = try #require(Growth.forecast(points: points, available: 105 * gb, threshold: 30 * gb, now: now))
+        #expect(forecast.bytesPerDay == 0)
+        #expect(forecast.daysUntilThreshold == nil)
     }
 
     @Test func stableDiskHasNoDeadline() throws {

@@ -156,6 +156,22 @@ struct OverviewView: View {
 
     // MARK: - 智能清理
 
+    /// 还有大量要确认的项目时，指给用户看最大的那个，点了跳到它所在的页面。
+    @ViewBuilder private var reviewHint: some View {
+        if model.reviewBytes >= 1_000_000_000,
+           let largest = model.reviewItems.max(by: { $0.bytes < $1.bytes }) {
+            let section = SidebarSection.allCases.first { $0.categories.contains(largest.category) }
+            Button { if let section { model.selectedSection = section } } label: {
+                Text(L("另有 \(Bytes.format(model.reviewBytes)) 需要你确认 · 最大：\(largest.title.current) \(Bytes.format(largest.bytes)) ›",
+                       "\(Bytes.format(model.reviewBytes)) more needs your review · largest: \(largest.title.current) \(Bytes.format(largest.bytes)) ›"))
+                    .font(.callout.weight(.medium))
+                    .lineLimit(1).truncationMode(.middle)
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 2)
+        }
+    }
+
     private var smartCleanCard: some View {
         HStack(spacing: 20) {
             Image(systemName: "sparkles")
@@ -173,6 +189,7 @@ struct OverviewView: View {
                 Text(L("缓存、日志、构建产物等，都会自动重建 · \(model.safeItems.count) 项",
                        "Caches, logs and build products that rebuild themselves · \(model.safeItems.count) items"))
                     .font(.callout).opacity(0.85)
+                reviewHint
             }
             .foregroundStyle(.white)
             Spacer()

@@ -84,7 +84,7 @@ public struct GrowthStore: Sendable {
 }
 
 public struct Forecast: Sendable, Hashable {
-    /// 每天平均"吃掉"多少空间（只算减少，不算清理带来的增加）。
+    /// 每天平均"吃掉"多少空间（扣除有记录的清理；可用空间在变多时为 0）。
     public var bytesPerDay: Double
     /// 数据覆盖了多少天。
     public var spanDays: Double
@@ -97,23 +97,34 @@ public enum Growth {
     public static let minimumSpanDays: Double = 3
 
     /// 用最近 `windowDays` 天的可用空间记录预测。数据不足返回 nil。
+    ///
+    /// 做法：先把窗口内有记录的清理"加回去"（清理之后的点都减掉当次实际释放量，
+    /// 得到"假如没清理"的可用空间），再对时间做最小二乘求斜率。
+    /// 不能"只看下降段"：swap、可清除空间会来回波动，丢掉回升段会把速度算高好几倍。
+    /// 没记录的清理（Finder 里手动删、清空废纸篓）会让速度偏低——宁可低估，不制造恐慌。
     public static func forecast(points: [SpacePoint], available: Int64, threshold: Int64,
+                                cleanups: [CleanReport] = [],
                                 windowDays: Double = 14, now: Date = Date()) -> Forecast? {
         let recent = points.filter { $0.date >= now.addingTimeInterval(-windowDays * 86400) }
             .sorted { $0.date < $1.date }
         guard let first = recent.first, let last = recent.last else { return nil }
         let span = last.date.timeIntervalSince(first.date) / 86400
         guard span >= minimumSpanDays else { return nil }
-        // 只看可用空间没变多的时间段：清理（突然变多）的那段从分子分母里都去掉，
-        // 否则清理会把那段时间的消耗"抵消"掉，速度被低估。
-        var consumed: Int64 = 0
-        var measured: TimeInterval = 0
-        for (a, b) in zip(recent, recent.dropFirst()) where b.available <= a.available {
-            consumed += a.available - b.available
-            measured += b.date.timeIntervalSince(a.date)
+        let freed = cleanups.filter { $0.date > first.date && $0.date <= last.date && $0.measuredFreedBytes > 0 }
+        let xs = recent.map { $0.date.timeIntervalSince(first.date) / 86400 }
+        let ys = recent.map { point -> Double in
+            let cleaned = freed.filter { $0.date <= point.date }.reduce(Int64(0)) { $0 + $1.measuredFreedBytes }
+            return Double(point.available - cleaned)
         }
-        guard measured > 0 else { return Forecast(bytesPerDay: 0, spanDays: span, daysUntilThreshold: nil) }
-        let perDay = Double(consumed) / (measured / 86400)
+        let meanX = xs.reduce(0, +) / Double(xs.count)
+        let meanY = ys.reduce(0, +) / Double(ys.count)
+        var sxx = 0.0, sxy = 0.0
+        for (x, y) in zip(xs, ys) {
+            sxx += (x - meanX) * (x - meanX)
+            sxy += (x - meanX) * (y - meanY)
+        }
+        guard sxx > 0 else { return nil }
+        let perDay = max(0, -sxy / sxx)
         var days: Double?
         if perDay > 1_000_000 {   // 每天少于 1MB 视为稳定
             days = max(0, Double(available - threshold) / perDay)

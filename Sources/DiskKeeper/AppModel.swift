@@ -202,6 +202,11 @@ final class AppModel {
     var safeItems: [CleanItem] { allItems.filter(\.selectedByDefault) }
     var safeBytes: Int64 { safeItems.reduce(0) { $0 + $1.bytes } }
 
+    /// 能清、但要用户逐项确认的（谨慎 / 危险）。智能清理不碰，但概览要让人看见——
+    /// 最近在用的构建产物往往才是大头，只显示"可安全释放"会让人以为没什么可清。
+    var reviewItems: [CleanItem] { allItems.filter { $0.isCleanable && !$0.selectedByDefault } }
+    var reviewBytes: Int64 { reviewItems.reduce(0) { $0 + $1.bytes } }
+
     /// 有开发者内容才显示开发者分组。
     var showsDeveloper: Bool {
         let developerCategories = Set(SidebarSection.developerSections.flatMap(\.categories))
@@ -288,7 +293,8 @@ final class AppModel {
         if let first = points.first?.date { trackedDays = Date().timeIntervalSince(first) / 86400 }
         guard let available = space?.availableForImportantUsage else { return }
         forecast = Growth.forecast(points: points, available: available,
-                                   threshold: Int64(lowSpaceThresholdGB) * 1_000_000_000)
+                                   threshold: Int64(lowSpaceThresholdGB) * 1_000_000_000,
+                                   cleanups: History().load())
     }
 
     private func updateGrowth() {

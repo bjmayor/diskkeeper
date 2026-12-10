@@ -14,6 +14,7 @@
  "%@ months": "%@ mesi",
  "%@ months ago": "%@ mesi fa",
  "%@ more moved to the Trash — empty the Trash to free it": "Altri %@ spostati nel Cestino: svuota il Cestino per liberarli",
+ "%@ more needs your review · largest: %@ %@ ›": "Altri %@ da controllare · il più grande: %@ %@ ›",
  "%@ of %@ in use": "%@ di %@ in uso",
  "%@ of them are not marked Safe — make sure you read their notes.": "%@ non sono contrassegnati come Sicuro: assicurati di leggerne le note.",
  "%@ places couldn’t be read and count as system data": "%@ posizioni non leggibili sono conteggiate come dati di sistema",
