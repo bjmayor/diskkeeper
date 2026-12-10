@@ -87,7 +87,9 @@ struct OverviewView: View {
                 Text(L("可用 · 共 \(Bytes.format(space.total))", "free of \(Bytes.format(space.total))"))
                     .font(.callout).foregroundStyle(.secondary)
                 if let days = model.forecast?.daysUntilThreshold {
-                    Text(L("约 \(Int(days.rounded())) 天后不够用", "Full in ~\(Int(days.rounded())) days"))
+                    Text(days <= 0 ? L("空间已经不够用", "Space is low now")
+                         : days < 1 ? L("1 天内不够用", "Low within a day")
+                         : L("约 \(Int(days.rounded())) 天后不够用", "Full in ~\(Int(days.rounded())) days"))
                         .font(.callout.weight(.semibold))
                         .foregroundStyle(days < 14 ? .orange : .secondary)
                         .padding(.top, 4)

@@ -107,8 +107,11 @@ struct ForecastLine: View {
         if let forecast = model.forecast {
             if let days = forecast.daysUntilThreshold {
                 let threshold = Bytes.format(Int64(model.lowSpaceThresholdGB) * 1_000_000_000)
-                Label(days < 1
+                // days == 0 才是已经低于（forecast 里 max(0, …)）；0 到 1 之间是"一天之内"，不能说已低于。
+                Label(days <= 0
                       ? L("已低于 \(threshold)", "Below \(threshold) now")
+                      : days < 1
+                      ? L("按现在的速度，1 天内低于 \(threshold)", "At this pace, below \(threshold) within a day")
                       : L("按现在的速度，约 \(Int(days.rounded())) 天后低于 \(threshold)",
                           "At this pace, below \(threshold) in about \(Int(days.rounded())) days"),
                       systemImage: "chart.line.downtrend.xyaxis")

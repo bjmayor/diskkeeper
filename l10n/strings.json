@@ -410,6 +410,14 @@
   ]
  },
  {
+  "key": "At this pace, below %@ within a day",
+  "en": "At this pace, below {threshold} within a day",
+  "zh": "按现在的速度，1 天内低于 {threshold}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
   "key": "Auto · Low space",
   "en": "Auto · Low space",
   "zh": "自动 · 空间不足",
@@ -1288,6 +1296,14 @@
   ]
  },
  {
+  "key": "Low within a day",
+  "en": "Low within a day",
+  "zh": "1 天内不够用",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
   "key": "Macintosh HD",
   "en": "Macintosh HD",
   "zh": "Macintosh HD",
@@ -2031,6 +2047,14 @@
   "zh": "最近空间稳定，没有在减少",
   "files": [
    "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Space is low now",
+  "en": "Space is low now",
+  "zh": "空间已经不够用",
+  "files": [
+   "Sources/DiskKeeper/Views/OverviewView.swift"
   ]
  },
  {
