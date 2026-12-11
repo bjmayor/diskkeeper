@@ -176,6 +176,14 @@
   ]
  },
  {
+  "key": "%@ units could not be removed",
+  "en": "{failures} units could not be removed",
+  "zh": "{failures} 个单元没删掉",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
   "key": "%@ weeks ago",
   "en": "{Int(days / 7)} weeks ago",
   "zh": "{Int(days / 7)} 周前",
@@ -231,6 +239,14 @@
   "zh": "6 个月",
   "files": [
    "Sources/DiskKeeper/Views/SectionHeaders.swift"
+  ]
+ },
+ {
+  "key": "A build is running; skipped this time",
+  "en": "A build is running; skipped this time",
+  "zh": "正在编译，这次跳过",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
   ]
  },
  {
@@ -1279,6 +1295,14 @@
   ]
  },
  {
+  "key": "Left behind when the version, dependencies or compiler changed; no current build uses them. Skipped while a build is running",
+  "en": "Left behind when the version, dependencies or compiler changed; no current build uses them. Skipped while a build is running",
+  "zh": "版本号、依赖或编译器变了之后留下的旧副本，当前的构建都不再用它们；正在编译时自动跳过",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
   "key": "Logs",
   "en": "Logs",
   "zh": "日志",
@@ -1482,6 +1506,14 @@
   ]
  },
  {
+  "key": "Not a Cargo build unit",
+  "en": "Not a Cargo build unit",
+  "zh": "不是 Cargo 构建单元",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
+  ]
+ },
+ {
   "key": "Not needed after installing; download again if needed",
   "en": "Not needed after installing; download again if needed",
   "zh": "装完就用不到了；需要时可以重新下载",
@@ -1495,6 +1527,14 @@
   "zh": "没有容器在用",
   "files": [
    "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Nothing could be removed",
+  "en": "Nothing could be removed",
+  "zh": "一个也没删掉",
+  "files": [
+   "Sources/DiskKeeperCore/Cleaner.swift"
   ]
  },
  {
@@ -1901,6 +1941,14 @@
   ]
  },
  {
+  "key": "Rust · %@ copies across %@ packages",
+  "en": "Rust · {stale.count} copies across {packages} packages",
+  "zh": "Rust · {stale.count} 份，涉及 {packages} 个包",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
   "key": "Safe",
   "en": "Safe",
   "zh": "安全",
@@ -2055,6 +2103,14 @@
   "zh": "空间已经不够用",
   "files": [
    "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "Stale build copies in %@",
+  "en": "Stale build copies in {candidate.displayName}",
+  "zh": "{candidate.displayName} 里的过期构建副本",
+  "files": [
+   "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
   ]
  },
  {

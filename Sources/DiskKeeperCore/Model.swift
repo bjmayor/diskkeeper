@@ -224,6 +224,9 @@ public enum CleanAction: Sendable, Hashable, Codable {
     case trash(path: String)
     /// 删除目录下修改时间早于 N 天的文件（之后清掉空目录），目录本身保留。用于"聊天图片只留最近 3 个月"。
     case deleteOlderThan(path: String, days: Int)
+    /// 删除 Cargo 构建目录里过期的构建单元（ADR 0007）。每个单元必须是 target 下
+    /// `[<三元组>/]<profile>/build/<包>/<hash>` 的形状；执行时持有 cargo 的构建锁，正在编译就跳过。
+    case deleteCargoUnits(target: String, units: [String])
     /// 执行外部命令（docker / xcrun / brew …）。tool 是命令名，由 CommandRunner 解析路径。
     case command(tool: String, args: [String])
 }

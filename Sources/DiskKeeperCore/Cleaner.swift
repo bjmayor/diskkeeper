@@ -114,6 +114,9 @@ public struct Cleaner: Sendable {
         case .deleteOlderThan(let path, let days):
             try checkPath(path, item: item)
             return try Self.deleteFiles(in: path, olderThanDays: days)
+        case .deleteCargoUnits(let target, let units):
+            try checkPath(target, item: item)
+            return try deleteCargoUnits(units, inTarget: target)
         case .command(let tool, let args):
             let result = try await runner.run(tool, args, timeout: 900)
             guard result.succeeded else {
@@ -132,6 +135,41 @@ public struct Cleaner: Sendable {
         if let condition = item.guardCondition, !SafetyPolicy.guardHolds(condition, for: path) {
             throw CleanError.guardFailed
         }
+    }
+
+    /// 删过期的 Cargo 构建单元。先对涉及的每个 profile 目录拿 cargo 的锁（拿不到 = 正在编译，整项跳过），
+    /// 删完才放，免得删到一半 cargo 开始编译。每个单元再查一遍形状和 SafetyPolicy。
+    private func deleteCargoUnits(_ units: [String], inTarget target: String) throws -> String? {
+        let existing = units.filter { FileManager.default.fileExists(atPath: $0) }
+        guard !existing.isEmpty else { throw CleanError.missing }
+        for unit in existing where !CargoBuildUnits.isUnitPath(unit, inTarget: target) {
+            throw SafetyViolation(path: unit, reason: LText("不是 Cargo 构建单元", "Not a Cargo build unit"))
+        }
+        var locks: [Int32] = []
+        defer { for fd in locks { flock(fd, LOCK_UN); close(fd) } }
+        for profile in Set(existing.map(CargoBuildUnits.profileDirectory(ofUnit:))) {
+            for name in CargoBuildUnits.lockNames {
+                let fd = open(profile + "/" + name, O_RDONLY | O_CLOEXEC)
+                guard fd >= 0 else { continue }
+                if flock(fd, LOCK_EX | LOCK_NB) != 0 {
+                    close(fd)
+                    throw CleanError.busy
+                }
+                locks.append(fd)
+            }
+        }
+        var failures = 0
+        for unit in existing {
+            do {
+                try policy.validate(unit)
+                try Self.removeForcibly(unit)
+            } catch {
+                failures += 1
+            }
+        }
+        if failures == existing.count { throw CleanError.commandFailed(LText("一个也没删掉", "Nothing could be removed").current) }
+        return failures > 0
+            ? LText("\(failures) 个单元没删掉", "\(failures) units could not be removed").current : nil
     }
 
     /// 删除目录下修改时间早于 N 天的普通文件，再清掉变空的子目录。不跟随符号链接。
@@ -211,9 +249,12 @@ public enum CleanError: Error, Sendable, Equatable {
     case missing
     case guardFailed
     case commandFailed(String)
+    /// 正在被别的程序使用（如 cargo 正在编译），这次跳过。
+    case busy
 
     var message: LText {
         switch self {
+        case .busy: LText("正在编译，这次跳过", "A build is running; skipped this time")
         case .notCleanable: LText("这一项只能查看，不能清理", "This item is informational only")
         case .missing: LText("已经不存在了", "No longer exists")
         case .guardFailed: LText("扫描后项目结构变了，为安全起见跳过", "Project changed since the scan; skipped for safety")

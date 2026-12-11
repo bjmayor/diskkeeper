@@ -30,7 +30,12 @@ public struct ProjectArtifactsRule: CleanRule {
     static let skipNames: Set<String> = [".git", ".svn", ".hg", "Library", "Pods", ".venv", "venv", "__pycache__"]
     static let maxDepth = 8
 
-    public init() {}
+    /// 过期 Cargo 单元至少这么大才列出来，太小不值得打扰。
+    let minimumStaleBytes: Int64
+
+    public init(minimumStaleBytes: Int64 = 100_000_000) {
+        self.minimumStaleBytes = minimumStaleBytes
+    }
 
     public func scan(_ context: ScanContext) async -> RuleReport {
         let roots = context.projectRoots.filter { context.canAccess($0) }
@@ -52,8 +57,9 @@ public struct ProjectArtifactsRule: CleanRule {
         }
 
         let sizes = await DiskUsage.allocatedSizes(of: untracked.map(\.path))
-        let items = untracked.compactMap { candidate -> CleanItem? in
-            guard let size = sizes[candidate.path], size.bytes >= 1_000_000 else { return nil }
+        var items: [CleanItem] = []
+        for candidate in untracked {
+            guard let size = sizes[candidate.path], size.bytes >= 1_000_000 else { continue }
             let modified = size.newestChildModification ?? DiskUsage.modificationDate(of: candidate.path)
             let days = context.daysSince(modified)
             let recent = (days ?? 0) < context.recentDays
@@ -61,19 +67,47 @@ public struct ProjectArtifactsRule: CleanRule {
             if let days {
                 detailParts.append(LText("最近构建 ", "Last built ").appending(RelativeTime.describe(days: days)))
             }
-            return CleanItem(
+            // 最近在用的 Rust target：里面不再被引用的旧构建单元单独列成安全项（ADR 0007），
+            // 整个 target 那一项扣掉这部分，合计不重复。
+            var stale: CleanItem?
+            if recent && candidate.pattern.directory == "target" {
+                stale = await cargoStaleItem(candidate, now: context.now)
+            }
+            items.append(CleanItem(
                 id: itemID(candidate.path), ruleID: id, category: category,
                 title: LText(verbatim: candidate.displayName),
-                detail: LText.joined(detailParts), bytes: size.bytes,
+                detail: LText.joined(detailParts), bytes: size.bytes - (stale?.bytes ?? 0),
                 risk: recent ? .caution : .safe, lastUsed: modified,
                 action: .delete(path: candidate.path),
                 guardCondition: .siblingAnyOf(candidate.pattern.markers),
                 note: recent
                     ? LText("最近还在用，删了下次构建要重新下载 / 编译", "Used recently; next build re-downloads / recompiles")
                     : LText("下次构建时自动重新生成", "Regenerated on the next build"),
-                path: candidate.path)
+                path: candidate.path))
+            if let stale { items.append(stale) }
         }
         return report(items: items)
+    }
+
+    private func cargoStaleItem(_ candidate: Candidate, now: Date) async -> CleanItem? {
+        let target = candidate.path
+        let stale = await offload { CargoBuildUnits.stale(CargoBuildUnits.units(inTarget: target), now: now) }
+        guard !stale.isEmpty else { return nil }
+        let paths = stale.map(\.path).sorted()
+        let sizes = await DiskUsage.allocatedSizes(of: paths)
+        let bytes = paths.reduce(Int64(0)) { $0 + (sizes[$1]?.bytes ?? 0) }
+        guard bytes >= minimumStaleBytes else { return nil }
+        let packages = Set(stale.map(\.package)).count
+        return CleanItem(
+            id: "\(id).cargoStale:\(target)", ruleID: id, category: category,
+            title: LText("\(candidate.displayName) 里的过期构建副本", "Stale build copies in \(candidate.displayName)"),
+            detail: LText("Rust · \(stale.count) 份，涉及 \(packages) 个包", "Rust · \(stale.count) copies across \(packages) packages"),
+            bytes: bytes, risk: .safe, lastUsed: stale.map(\.modified).max(),
+            action: .deleteCargoUnits(target: target, units: paths),
+            guardCondition: .siblingAnyOf(candidate.pattern.markers),
+            note: LText("版本号、依赖或编译器变了之后留下的旧副本，当前的构建都不再用它们；正在编译时自动跳过",
+                        "Left behind when the version, dependencies or compiler changed; no current build uses them. Skipped while a build is running"),
+            path: target)
     }
 
     struct Candidate {

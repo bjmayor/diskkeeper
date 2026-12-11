@@ -6,7 +6,7 @@
 
 - **方向**：作者自用为主，开源（MIT）在 GitHub 发布，Releases 里放签名 + 公证的通用版 dmg。上架 Setapp 暂停（Setapp 只接受申请制入驻，见 ADR 0004；Setapp 构建保留，`make setapp`）。
 - **功能**：概览（磁盘构成环形图、增长预测、智能清理）、系统数据说明、聊天文件（微信 4.x / QQ NT / 飞书 / Telegram）、大文件与安装包、重复文件、iPhone 备份、缓存；开发者模块（项目构建产物、Xcode、模拟器、Docker、包管理缓存）只在检测到时出现。菜单栏常驻、低空间提醒、开机启动、自动清理（ADR 0005）。10 种界面语言（`l10n/`）。
-- 测试：`make test`（97 个）。CI：`.github/workflows/ci.yml`；发布：推 `v*` 标签，`.github/workflows/release.yml` 签名 + 公证 + 建 Release。
+- 测试：`make test`（110 个）。CI：`.github/workflows/ci.yml`；发布：推 `v*` 标签，`.github/workflows/release.yml` 签名 + 公证 + 建 Release。
 
 ## 没验证的
 
@@ -16,6 +16,7 @@
 - 钉钉、企业微信、WhatsApp 的路径没核对，没做；微信 3.x 旧目录结构不支持。
 - 翻译是 AI 生成的，没请母语者看过。
 - 增长预测改成"扣除有记录的清理 + 最小二乘斜率"（2026-12-10）：用作者 3 天的真实记录回算是 46 GB/天，和手算净消耗一致（旧算法"只看下降段"算出 111 GB/天，swap 波动的回升段被丢掉）。没记录的清理（Finder 手动删、清空废纸篓）会让速度偏低。
+- Cargo 过期构建单元（ADR 0007，2026-12-11）：在一个真实 Rust 项目的副本里模拟版本号升级，判定过期的 5 个单元删掉后 `cargo build` 0 个重编；真实 target（刚编过）判定 0 个过期。**还没通过 App / `dk clean` 在真实项目上删过**；只认 cargo 1.100 新布局。
 - 概览横幅新加的"另有 X 需要你确认 · 最大：…"提示只编译过，没在 App 里看过实际效果。
 
 ## 接手须知（踩过的坑）
@@ -26,7 +27,7 @@
 - **清理后必须真的重扫**：扫描可被取消重启（代号丢弃过期结果），已清项先从界面移除；"已经不存在"算成功 + 警告。
 - Docker 构建缓存要排除 `Shared` 条目，否则重复计算；svn 工作副本里的 build/ 也要查是否被跟踪。
 - 移到废纸篓的不会立刻释放空间；庆祝页单独显示（`CleanReport.trashedBytes`）。
-- cargo 不会删旧的 hash 目录：同一个 crate 改 feature / 环境 / 换命令构建都会在 `target/debug/build/<crate>/` 下多一份，一个 GUI 项目几天就能攒到 60 GB。项目产物规则会把它当"最近在用 = 谨慎"，智能清理不会碰。
+- cargo 不会删旧的 hash 目录：版本号、依赖、feature、编译器一变，`target/<profile>/build/<crate>/` 下就多一份（改源码不会），天天发版的项目一天能攒几十 GB。ADR 0007 把其中没人用的单独列成安全项。调试：`dk cargo-stale <target> [--min-age 秒]` 只列不删。
 - 要截图别反复启动 App 抢焦点：`open -g` 打开，用 CGWindowList 取窗口号，`screencapture -l<窗口号>`。
 
 ## 下一步

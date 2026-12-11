@@ -7,6 +7,7 @@ import Foundation
 //   dk scan  [--roots a,b] [--json] [--limit N]
 //   dk clean (--safe | --rule ID ... | --item ID ...) [--roots a,b] [--yes]
 //   dk auto  只列出自动清理此刻会清哪些（不执行）
+//   dk cargo-stale <target 目录> [--min-age 秒]   只列出过期的 Cargo 构建单元（不删）
 
 let home = NSHomeDirectory()
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -172,6 +173,18 @@ case "composition":
     print("已用 \(Bytes.format(composition.used)) / 共 \(Bytes.format(composition.space.total))，可用 \(Bytes.format(composition.space.availableForImportantUsage))")
     for group in CompositionGroup.allCases.sorted(by: { (composition.bytes[$0] ?? 0) > (composition.bytes[$1] ?? 0) }) {
         print("  \(pad(group.title.zh, 14)) \(Bytes.format(composition.bytes[group] ?? 0))")
+    }
+
+case "cargo-stale":
+    let minimumAge = takeOption("--min-age").flatMap(Double.init) ?? 3600
+    guard let target = arguments.first else { print("用法：dk cargo-stale <target 目录> [--min-age 秒]"); exit(2) }
+    let units = CargoBuildUnits.units(inTarget: target)
+    let stale = CargoBuildUnits.stale(units, minimumAge: minimumAge)
+    let sizes = await DiskUsage.allocatedSizes(of: stale.map(\.path))
+    let total = stale.reduce(Int64(0)) { $0 + (sizes[$1.path]?.bytes ?? 0) }
+    print("单元 \(units.count)，过期 \(stale.count)，共 \(Bytes.format(total))")
+    for unit in stale.sorted(by: { $0.path < $1.path }) {
+        print("  \(pad(Bytes.format(sizes[unit.path]?.bytes ?? 0), 10)) \(unit.path.dropFirst(target.count + 1))")
     }
 
 case "auto":

@@ -97,6 +97,41 @@ private func context(home: TempDir, roots: [String] = [], runner: FakeRunner = F
         #expect(risks["code/new/target"] == .caution)
     }
 
+    @Test func recentRustTargetListsStaleUnitsSeparately() async throws {
+        let home = try TempDir()
+        try home.file("code/app/Cargo.toml", bytes: 10)
+        try home.file("code/app/target/debug/.cargo-build-lock")
+        let build = "code/app/target/debug/build/app"
+        let old = try cargoUnit(home, "\(build)/old", fingerprint: 1, daysAgo: 1, outBytes: 3_000_000)
+        try cargoUnit(home, "\(build)/new", fingerprint: 2, daysAgo: 0.5, outBytes: 2_000_000)
+        let report = await ProjectArtifactsRule(minimumStaleBytes: 1_000_000)
+            .scan(context(home: home, roots: [home.path + "/code"]))
+        let whole = try #require(report.items.first { $0.action == .delete(path: home.path + "/code/app/target") })
+        let stale = try #require(report.items.first { if case .deleteCargoUnits = $0.action { true } else { false } })
+        #expect(whole.risk == .caution)
+        #expect(stale.risk == .safe)
+        #expect(stale.action == .deleteCargoUnits(target: home.path + "/code/app/target", units: [old]))
+        #expect(stale.bytes >= 3_000_000)
+        // 整个 target 那项扣掉过期部分，合计不重复。
+        #expect(whole.bytes >= 2_000_000 && whole.bytes < 3_000_000)
+        #expect(AutoClean.eligible([stale], runningAppIDs: []).count == 1)
+    }
+
+    @Test func oldRustTargetHasNoSeparateStaleItem() async throws {
+        let home = try TempDir()
+        try home.file("code/app/Cargo.toml", bytes: 10)
+        try home.file("code/app/target/debug/.cargo-build-lock")
+        try cargoUnit(home, "code/app/target/debug/build/app/old", fingerprint: 1, daysAgo: 40, outBytes: 3_000_000)
+        try cargoUnit(home, "code/app/target/debug/build/app/new", fingerprint: 2, daysAgo: 30, outBytes: 2_000_000)
+        try home.setModified("code/app/target/debug/.cargo-build-lock", daysAgo: 30)
+        try home.setModified("code/app/target/debug", daysAgo: 30)   // "最近构建"看的是第一层子项
+        let report = await ProjectArtifactsRule(minimumStaleBytes: 1_000_000)
+            .scan(context(home: home, roots: [home.path + "/code"]))
+        // 整个 target 已经是安全项，不另列。
+        #expect(report.items.count == 1)
+        #expect(report.items.first?.risk == .safe)
+    }
+
     @Test func skipsDirectoriesTrackedByGit() async throws {
         let home = try TempDir()
         try home.file("code/proj/Cargo.toml", bytes: 10)

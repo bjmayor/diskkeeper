@@ -6,7 +6,7 @@ macOS 磁盘清理工具，只做磁盘清理。作者自用为主，**开源（
 ## 约定
 
 - 中文交流、写文档和注释；代码标识符、提交信息用英文。界面中英双语：文字一律 `LText("中文", "English")`，跟系统语言走。
-- 每个架构决策写一篇 ADR（`docs/adr/`），下一个编号 **0007**。
+- 每个架构决策写一篇 ADR（`docs/adr/`），下一个编号 **0008**。
 - **不夸大验证状态**：没在真机上跑过的清理动作照实写进 HANDOFF。
 - **仓库是公开的**：文档、测试、提交信息里不要写作者机器上的真实路径、项目名、账号目录、磁盘数据。
 
@@ -32,6 +32,7 @@ make icon            # 重新生成图标
 .build/release/dk scan [--limit N] [--json] [--roots a,b]
 .build/release/dk clean (--safe | --rule ID ... | --item ID ...) [--yes]   # 不带 --yes 会要求输入 yes
 .build/release/dk auto   # 只列出自动清理此刻会清 / 跳过哪些（不执行）
+.build/release/dk cargo-stale <target> [--min-age 秒]   # 只列出过期的 Cargo 构建单元（ADR 0007，不删）
 ```
 
 ## 结构
