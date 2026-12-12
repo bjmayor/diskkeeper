@@ -1,12 +1,12 @@
 # CLAUDE.md — DiskKeeper 磁盘管家
 
-macOS 磁盘清理工具，只做磁盘清理。作者自用为主，**开源（MIT），GitHub Releases 发签名 + 公证版**（ADR 0006；不上 Mac App Store、不开沙盒见 ADR 0002；Setapp 构建保留但暂停，ADR 0004），**面向所有 Mac 用户，开发者是一个模块**（ADR 0003）。
+macOS 磁盘清理工具，只做磁盘清理（菜单栏面板附带只读的 CPU / 内存读数，ADR 0008）。作者自用为主，**开源（MIT），GitHub Releases 发签名 + 公证版**（ADR 0006；不上 Mac App Store、不开沙盒见 ADR 0002；Setapp 构建保留但暂停，ADR 0004），**面向所有 Mac 用户，开发者是一个模块**（ADR 0003）。
 **先读 `docs/HANDOFF.md`（现状、没验证的、下一步）**，设计在 `docs/plans/2026-12-07-diskkeeper-design.md`（含竞品与差异化），阶段 1 计划在 `docs/plans/2026-12-07-stage1-core.md`。
 
 ## 约定
 
 - 中文交流、写文档和注释；代码标识符、提交信息用英文。界面中英双语：文字一律 `LText("中文", "English")`，跟系统语言走。
-- 每个架构决策写一篇 ADR（`docs/adr/`），下一个编号 **0008**。
+- 每个架构决策写一篇 ADR（`docs/adr/`），下一个编号 **0009**。
 - **不夸大验证状态**：没在真机上跑过的清理动作照实写进 HANDOFF。
 - **仓库是公开的**：文档、测试、提交信息里不要写作者机器上的真实路径、项目名、账号目录、磁盘数据。
 
@@ -33,10 +33,11 @@ make icon            # 重新生成图标
 .build/release/dk clean (--safe | --rule ID ... | --item ID ...) [--yes]   # 不带 --yes 会要求输入 yes
 .build/release/dk auto   # 只列出自动清理此刻会清 / 跳过哪些（不执行）
 .build/release/dk cargo-stale <target> [--min-age 秒]   # 只列出过期的 Cargo 构建单元（ADR 0007，不删）
+.build/release/dk load   # 读一次 CPU / 内存（菜单栏面板同口径，ADR 0008）
 ```
 
 ## 结构
 
-- `Sources/DiskKeeperCore`：`Model`（LText、CleanItem、CleanAction、Guard…）、`DiskUsage`（fts 实占计量）、`SafetyPolicy`、`CommandRunner`、`Rules/*`、`Catalog`（默认规则表）、`Scanner`、`Cleaner`、`History`。
+- `Sources/DiskKeeperCore`：`Model`（LText、CleanItem、CleanAction、Guard…）、`DiskUsage`（fts 实占计量）、`SafetyPolicy`、`CommandRunner`、`Rules/*`、`Catalog`（默认规则表）、`Scanner`、`Cleaner`、`History`、`SystemLoad`（CPU / 内存读数）。
 - `Sources/dk`：调试 CLI，不对外发布。
 - `Tests/DiskKeeperCoreTests`：Swift Testing；`Fixtures/` 是手写的 docker / simctl JSON（按真实格式）。

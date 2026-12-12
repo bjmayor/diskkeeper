@@ -52,6 +52,9 @@ struct MenuBarPanel: View {
             }
             ForecastLine().font(.callout)
 
+            Divider()
+            SystemLoadSection().font(.callout)
+
             if !model.topGrowth.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(L("本周增长最多", "Grew most this week")).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
@@ -96,6 +99,98 @@ struct MenuBarPanel: View {
         openWindow(id: "main")
         NSApp.activate()
         if model.reports.isEmpty { model.scan() }
+    }
+}
+
+/// 面板里的 CPU / 内存（ADR 0008）。只在面板打开时每 2 秒读一次，关掉面板 .task 取消，不常驻采样。
+struct SystemLoadSection: View {
+    @State private var lastTicks: SystemLoad.CPUTicks?
+    @State private var cpuHistory: [Double] = []
+    @State private var memory: SystemLoad.Memory?
+
+    private static let historyLength = 30
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Label("CPU", systemImage: "cpu")
+                Spacer()
+                Sparkline(values: cpuHistory)
+                    .stroke(Color.accentColor, lineWidth: 1.2)
+                    .frame(width: 70, height: 14)
+                Text(cpuHistory.last.map { "\(Int(($0 * 100).rounded()))%" } ?? "—")
+                    .monospacedDigit()
+                    .frame(width: 40, alignment: .trailing)
+            }
+            HStack {
+                Label(L("内存", "Memory"), systemImage: "memorychip")
+                Spacer()
+                if let memory {
+                    if let pressure = memory.pressure {
+                        Text(pressureText(pressure)).font(.caption).foregroundStyle(pressureColor(pressure))
+                    }
+                    Text(String(format: "%.1f / %.0f GB",
+                                SystemLoad.gigabytes(memory.used), SystemLoad.gigabytes(memory.total)))
+                        .monospacedDigit()
+                } else {
+                    Text("—")
+                }
+            }
+        }
+        .task {
+            lastTicks = SystemLoad.readCPUTicks()
+            memory = SystemLoad.readMemory()
+            // 第一次隔 0.5 秒就出 CPU 数，之后每 2 秒
+            var interval = Duration.milliseconds(500)
+            while !Task.isCancelled {
+                try? await Task.sleep(for: interval)
+                interval = .seconds(2)
+                sample()
+            }
+        }
+    }
+
+    private func sample() {
+        memory = SystemLoad.readMemory()
+        guard let ticks = SystemLoad.readCPUTicks() else { return }
+        if let lastTicks, let usage = SystemLoad.cpuUsage(from: lastTicks, to: ticks) {
+            cpuHistory.append(usage)
+            if cpuHistory.count > Self.historyLength { cpuHistory.removeFirst(cpuHistory.count - Self.historyLength) }
+        }
+        lastTicks = ticks
+    }
+
+    private func pressureText(_ pressure: SystemLoad.Pressure) -> String {
+        switch pressure {
+        case .normal: L("压力正常", "Normal pressure")
+        case .warning: L("压力偏高", "Elevated pressure")
+        case .critical: L("压力很高", "High pressure")
+        }
+    }
+
+    private func pressureColor(_ pressure: SystemLoad.Pressure) -> Color {
+        switch pressure {
+        case .normal: .secondary
+        case .warning: .orange
+        case .critical: .red
+        }
+    }
+}
+
+/// 0…1 的折线，横向铺满，最新的在右边。
+struct Sparkline: Shape {
+    var values: [Double]
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        guard values.count > 1 else { return path }
+        let step = rect.width / CGFloat(values.count - 1)
+        for (index, value) in values.enumerated() {
+            let point = CGPoint(x: rect.minX + CGFloat(index) * step,
+                                y: rect.maxY - CGFloat(min(max(value, 0), 1)) * rect.height)
+            index == 0 ? path.move(to: point) : path.addLine(to: point)
+        }
+        return path
     }
 }
 

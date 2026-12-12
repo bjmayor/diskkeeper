@@ -942,6 +942,14 @@
   ]
  },
  {
+  "key": "Elevated pressure",
+  "en": "Elevated pressure",
+  "zh": "压力偏高",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
   "key": "Erases its apps and data but keeps the device (some system data remains)",
   "en": "Erases its apps and data but keeps the device (some system data remains)",
   "zh": "抹掉里面的 App 和数据，设备保留（会剩一点系统数据）",
@@ -1100,6 +1108,14 @@
   "files": [
    "Sources/DiskKeeper/Views/MenuBarView.swift",
    "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "High pressure",
+  "en": "High pressure",
+  "zh": "压力很高",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {
@@ -1344,6 +1360,14 @@
   ]
  },
  {
+  "key": "Memory",
+  "en": "Memory",
+  "zh": "内存",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
   "key": "Menu bar & alerts",
   "en": "Menu bar & alerts",
   "zh": "常驻与提醒",
@@ -1495,6 +1519,14 @@
   "zh": "没有权限读取，需要在系统设置里给“完全磁盘访问权限”",
   "files": [
    "Sources/DiskKeeperCore/Rules/PathRule.swift"
+  ]
+ },
+ {
+  "key": "Normal pressure",
+  "en": "Normal pressure",
+  "zh": "压力正常",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {

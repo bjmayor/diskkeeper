@@ -8,6 +8,7 @@ import Foundation
 //   dk clean (--safe | --rule ID ... | --item ID ...) [--roots a,b] [--yes]
 //   dk auto  只列出自动清理此刻会清哪些（不执行）
 //   dk cargo-stale <target 目录> [--min-age 秒]   只列出过期的 Cargo 构建单元（不删）
+//   dk load  读一次 CPU / 内存（和菜单栏面板同口径，用来对照活动监视器）
 
 let home = NSHomeDirectory()
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -203,7 +204,19 @@ case "auto":
         print("  \(pad(Bytes.format(item.bytes), 10)) \(item.title.zh)\(item.path.map { "  " + $0.replacingOccurrences(of: home + "/", with: "~/") } ?? "")")
     }
 
+case "load":
+    guard let before = SystemLoad.readCPUTicks() else { print("读不到 CPU 计数"); exit(1) }
+    try? await Task.sleep(for: .seconds(1))
+    if let after = SystemLoad.readCPUTicks(), let usage = SystemLoad.cpuUsage(from: before, to: after) {
+        print("CPU  \(Int((usage * 100).rounded()))%（1 秒内，全部核心平均）")
+    }
+    if let memory = SystemLoad.readMemory() {
+        let pressure = memory.pressure.map { "\($0)" } ?? "未知"
+        print(String(format: "内存 %.2f / %.0f GB（1024 进制），压力 %@",
+                     SystemLoad.gigabytes(memory.used), SystemLoad.gigabytes(memory.total), pressure))
+    }
+
 default:
-    print("用法：dk scan | dk clean | dk composition | dk auto")
+    print("用法：dk scan | dk clean | dk composition | dk auto | dk cargo-stale | dk load")
     exit(2)
 }
