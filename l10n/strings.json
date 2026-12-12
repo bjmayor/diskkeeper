@@ -618,6 +618,30 @@
   ]
  },
  {
+  "key": "Check Now",
+  "en": "Check Now",
+  "zh": "立即检查",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
+  "key": "Check for Updates…",
+  "en": "Check for Updates…",
+  "zh": "检查更新…",
+  "files": [
+   "Sources/DiskKeeper/DiskKeeperApp.swift"
+  ]
+ },
+ {
+  "key": "Check for updates automatically (daily)",
+  "en": "Check for updates automatically (daily)",
+  "zh": "自动检查更新（每天一次）",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
   "key": "Clean",
   "en": "Clean",
   "zh": "清理",
@@ -691,6 +715,14 @@
   ]
  },
  {
+  "key": "Click to see what’s new.",
+  "en": "Click to see what’s new.",
+  "zh": "点这里查看更新内容。",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
   "key": "Click “Open Settings”",
   "en": "Click “Open Settings”",
   "zh": "点“打开系统设置”",
@@ -747,6 +779,14 @@
   ]
  },
  {
+  "key": "Copy Command",
+  "en": "Copy Command",
+  "zh": "拷贝命令",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "Copy Path",
   "en": "Copy Path",
   "zh": "拷贝路径",
@@ -755,11 +795,35 @@
   ]
  },
  {
+  "key": "Couldn’t check for updates",
+  "en": "Couldn’t check for updates",
+  "zh": "无法检查更新",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
+  "key": "Couldn’t reach GitHub. Try again later, or check the releases page.",
+  "en": "Couldn’t reach GitHub. Try again later, or check the releases page.",
+  "zh": "连不上 GitHub，稍后再试，或者直接去发布页看看。",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "Created %@",
   "en": "Created {RelativeTime.describe(days: days)}",
   "zh": "创建于 {RelativeTime.describe(days: days)}",
   "files": [
    "Sources/DiskKeeperCore/Rules/DockerRule.swift"
+  ]
+ },
+ {
+  "key": "Current version %@",
+  "en": "Current version {Updater.currentVersion?.description ?? \"?\"}",
+  "zh": "当前版本 {Updater.currentVersion?.description ?? \"?\"}",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
   ]
  },
  {
@@ -836,6 +900,23 @@
   ]
  },
  {
+  "key": "DiskKeeper %@ is available",
+  "en": "DiskKeeper {release.version.description} is available",
+  "zh": "DiskKeeper {release.version.description} 已发布",
+  "files": [
+   "Sources/DiskKeeper/AppModel.swift",
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
+  "key": "DiskKeeper %@ is the latest version.",
+  "en": "DiskKeeper {current.description} is the latest version.",
+  "zh": "DiskKeeper {current.description} 是目前的最新版本。",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "DiskKeeper needs Full Disk Access to analyze Downloads, Documents, Desktop, messaging files, iPhone backups and the Trash. After that, no more one-by-one permission prompts.\n\nEverything is analyzed on this Mac. Nothing is uploaded.",
   "en": "DiskKeeper needs Full Disk Access to analyze Downloads, Documents, Desktop, messaging files, iPhone backups and the Trash. After that, no more one-by-one permission prompts.\n\nEverything is analyzed on this Mac. Nothing is uploaded.",
   "zh": "磁盘管家需要“完全磁盘访问权限”才能分析下载、文稿、桌面、聊天文件、iPhone 备份和废纸篓。授权后不会再一个个弹框询问。\n\n所有分析都在本机完成，不上传任何文件。",
@@ -907,6 +988,14 @@
   "zh": "完成",
   "files": [
    "Sources/DiskKeeper/Views/CleanSheets.swift"
+  ]
+ },
+ {
+  "key": "Download",
+  "en": "Download",
+  "zh": "下载",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
   ]
  },
  {
@@ -1303,6 +1392,14 @@
   ]
  },
  {
+  "key": "Later",
+  "en": "Later",
+  "zh": "以后再说",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "Learning your usage — forecast in about %@ days",
   "en": "Learning your usage — forecast in about {remaining} days",
   "zh": "正在了解你的用量，约 {remaining} 天后开始预测",
@@ -1578,6 +1675,14 @@
   ]
  },
  {
+  "key": "OK",
+  "en": "OK",
+  "zh": "好",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "Old device support files",
   "en": "Old device support files",
   "zh": "旧的设备支持文件",
@@ -1618,6 +1723,14 @@
   ]
  },
  {
+  "key": "Only asks GitHub for the latest version number — nothing else is sent. New versions are announced, never installed automatically.",
+  "en": "Only asks GitHub for the latest version number — nothing else is sent. New versions are announced, never installed automatically.",
+  "zh": "只向 GitHub 查询最新的版本号，不发送任何其他信息。有新版只提醒，不会自动下载安装。",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
   "key": "Only caches, logs and old update packages that rebuild automatically — never your files or chat photos, and nothing goes to the Trash. Caches of running apps are skipped. Does nothing if less than 500 MB can be freed. DiskKeeper must be running in the menu bar.",
   "en": "Only caches, logs and old update packages that rebuild automatically — never your files or chat photos, and nothing goes to the Trash. Caches of running apps are skipped. Does nothing if less than 500 MB can be freed. DiskKeeper must be running in the menu bar.",
   "zh": "只清能自动重建的缓存、日志和旧更新包；不会删你的文件、聊天图片，也不会移到废纸篓。正在运行的应用的缓存会跳过。可清的不到 500 MB 时不动手。需要磁盘管家在菜单栏常驻。",
@@ -1655,6 +1768,14 @@
   "zh": "打开磁盘管家",
   "files": [
    "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Open Releases Page",
+  "en": "Open Releases Page",
+  "zh": "打开发布页",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
   ]
  },
  {
@@ -2014,6 +2135,14 @@
   ]
  },
  {
+  "key": "See what’s new in %@",
+  "en": "See what’s new in {release.version.description}",
+  "zh": "查看新版本 {release.version.description}",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
   "key": "Select All",
   "en": "Select All",
   "zh": "全选",
@@ -2094,6 +2223,14 @@
   "zh": "用这个系统版本的模拟器将无法启动；需要时在 Xcode 设置里重新下载",
   "files": [
    "Sources/DiskKeeperCore/Rules/SimulatorRule.swift"
+  ]
+ },
+ {
+  "key": "Skip This Version",
+  "en": "Skip This Version",
+  "zh": "跳过这个版本",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
   ]
  },
  {
@@ -2357,6 +2494,14 @@
   ]
  },
  {
+  "key": "Updates",
+  "en": "Updates",
+  "zh": "更新",
+  "files": [
+   "Sources/DiskKeeper/Views/HistoryView.swift"
+  ]
+ },
+ {
   "key": "Used by %@",
   "en": "Used by {namesEn}",
   "zh": "被 {names} 使用",
@@ -2384,6 +2529,14 @@
   "key": "Using about %@ a day",
   "en": "Using about {Bytes.format(Int64(forecast.bytesPerDay))} a day",
   "zh": "每天约用掉 {Bytes.format(Int64(forecast.bytesPerDay))}",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
+  "key": "Version %@ available",
+  "en": "Version {release.version.description} available",
+  "zh": "新版本 {release.version.description} 可用",
   "files": [
    "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
@@ -2485,11 +2638,35 @@
   ]
  },
  {
+  "key": "You have %@.",
+  "en": "You have {Self.currentVersion?.description ?? \"?\"}.",
+  "zh": "你现在用的是 {Self.currentVersion?.description ?? \"?\"}。",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
+  "key": "You installed it with Homebrew. Run this in Terminal:",
+  "en": "You installed it with Homebrew. Run this in Terminal:",
+  "zh": "你是用 Homebrew 安装的，请在终端运行：",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
+  ]
+ },
+ {
   "key": "Your disk is almost full",
   "en": "Your disk is almost full",
   "zh": "磁盘空间不足",
   "files": [
    "Sources/DiskKeeper/AppModel.swift"
+  ]
+ },
+ {
+  "key": "You’re up to date",
+  "en": "You’re up to date",
+  "zh": "已是最新版本",
+  "files": [
+   "Sources/DiskKeeper/Updater.swift"
   ]
  },
  {

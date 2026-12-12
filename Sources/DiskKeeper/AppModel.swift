@@ -133,6 +133,8 @@ final class AppModel {
     /// 菜单栏标签注入的 openWindow（主窗口被关掉后靠它重新打开）。
     var openMainWindow: (() -> Void)?
     let notificationRouter = NotificationRouter()
+    /// 检查更新（ADR 0009）。
+    let updater = Updater()
 
     var launchAtLogin: Bool = SMAppService.mainApp.status == .enabled {
         didSet {
@@ -174,6 +176,11 @@ final class AppModel {
         autoClean = Self.loadAutoClean()
         UNUserNotificationCenter.current().delegate = notificationRouter
         notificationRouter.onOpen = { [weak self] target in self?.handleNotification(open: target) }
+        updater.onFound = { [weak self] release in
+            self?.notify(id: "update", open: "update",
+                         title: L("DiskKeeper \(release.version.description) 已发布", "DiskKeeper \(release.version.description) is available"),
+                         body: L("点这里查看更新内容。", "Click to see what’s new."))
+        }
         refreshSpace()
         history = History().load().reversed()
     }
@@ -282,6 +289,7 @@ final class AppModel {
         }
         updateForecast()
         if !checkAutoClean() { checkLowSpace() }
+        updater.checkIfDue()
         // 一天一次快照（窗口没开也做；量一次约一分钟，低优先级）
         if Growth.snapshotDue(growthStore.snapshots()) && compositionProgress == nil {
             measureComposition()

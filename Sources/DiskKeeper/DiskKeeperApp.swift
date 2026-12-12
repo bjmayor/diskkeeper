@@ -15,6 +15,12 @@ struct DiskKeeperApp: App {
                 .task { if model.reports.isEmpty { model.scan() } }
         }
         .commands {
+            if Updater.isSupported {
+                CommandGroup(after: .appInfo) {
+                    Button(L("检查更新…", "Check for Updates…")) { model.updater.checkNow() }
+                        .disabled(model.updater.isChecking)
+                }
+            }
             CommandGroup(after: .newItem) {
                 Button(L("重新扫描", "Rescan")) { model.scan() }
                     .keyboardShortcut("r")

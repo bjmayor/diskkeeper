@@ -91,8 +91,13 @@ extension AppModel {
         }
     }
 
-    /// 点通知：把主窗口叫出来，按需打开智能清理 / 历史。
+    /// 点通知：把主窗口叫出来，按需打开智能清理 / 历史；新版本通知弹更新窗口。
     func handleNotification(open target: String?) {
+        // 新版本通知：直接弹更新窗口，不用叫出主窗口
+        if target == "update" {
+            if let release = updater.available { updater.present(release) } else { updater.checkNow() }
+            return
+        }
         NSApp.setActivationPolicy(.regular)
         if let window = NSApp.windows.first(where: { $0.identifier?.rawValue.hasPrefix("main") == true }) {
             window.makeKeyAndOrderFront(nil)

@@ -1,0 +1,21 @@
+{
+  "url": "https://api.github.com/repos/bjmayor/diskkeeper/releases/479210199",
+  "html_url": "https://github.com/bjmayor/diskkeeper/releases/tag/v0.2.0",
+  "id": 479210199,
+  "tag_name": "v0.2.0",
+  "target_commitish": "main",
+  "name": "DiskKeeper v0.2.0",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-12-13T06:01:24Z",
+  "published_at": "2026-12-13T06:06:15Z",
+  "assets": [
+    {
+      "name": "DiskKeeper-0.2.0-macos-universal.dmg",
+      "content_type": "application/x-apple-diskimage",
+      "size": 4123456,
+      "browser_download_url": "https://github.com/bjmayor/diskkeeper/releases/download/v0.2.0/DiskKeeper-0.2.0-macos-universal.dmg"
+    }
+  ],
+  "body": "## 更新内容 / Changes\n\n- Check for updates from GitHub Releases (ADR 0009)\n- Show read-only CPU and memory usage in the menu bar panel (ADR 0008)\n\n---\n\n下载 `DiskKeeper-*-macos-universal.dmg`，打开后把 DiskKeeper 拖进\"应用程序\"。\n\nDownload `DiskKeeper-*-macos-universal.dmg`, open it and drag DiskKeeper into Applications.\n"
+}

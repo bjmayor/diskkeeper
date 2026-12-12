@@ -65,6 +65,9 @@ struct SettingsView: View {
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
+            if Updater.isSupported {
+                UpdateSettingsSection(updater: model.updater)
+            }
             Section(L("项目根目录（在这些目录下找构建产物）", "Project folders (searched for build artifacts)")) {
                 ForEach(model.projectRoots, id: \.self) { root in
                     HStack {
@@ -91,6 +94,43 @@ struct SettingsView: View {
         guard panel.runModal() == .OK else { return }
         for url in panel.urls where !model.projectRoots.contains(url.path) {
             model.projectRoots.append(url.path)
+        }
+    }
+}
+
+/// 设置里的「更新」（ADR 0009）。
+struct UpdateSettingsSection: View {
+    @Bindable var updater: Updater
+
+    var body: some View {
+        Section {
+            Toggle(L("自动检查更新（每天一次）", "Check for updates automatically (daily)"), isOn: $updater.automatic)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("当前版本 \(Updater.currentVersion?.description ?? "?")", "Current version \(Updater.currentVersion?.description ?? "?")"))
+                    if let last = updater.lastCheck {
+                        Text(L("上次检查：\(last.formatted(date: .abbreviated, time: .shortened))",
+                               "Last check: \(last.formatted(date: .abbreviated, time: .shortened))"))
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                Spacer()
+                if updater.isChecking { ProgressView().controlSize(.small) }
+                Button(L("立即检查", "Check Now")) { updater.checkNow() }
+                    .disabled(updater.isChecking)
+            }
+            if let release = updater.available {
+                Button(L("查看新版本 \(release.version.description)", "See what’s new in \(release.version.description)")) {
+                    updater.present(release)
+                }
+            }
+        } header: {
+            Text(L("更新", "Updates"))
+        } footer: {
+            Text(L("只向 GitHub 查询最新的版本号，不发送任何其他信息。有新版只提醒，不会自动下载安装。",
+                   "Only asks GitHub for the latest version number — nothing else is sent. New versions are announced, never installed automatically."))
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

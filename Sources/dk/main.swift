@@ -9,6 +9,7 @@ import Foundation
 //   dk auto  只列出自动清理此刻会清哪些（不执行）
 //   dk cargo-stale <target 目录> [--min-age 秒]   只列出过期的 Cargo 构建单元（不删）
 //   dk load  读一次 CPU / 内存（和菜单栏面板同口径，用来对照活动监视器）
+//   dk update [--current 版本]   查一次 GitHub 上的最新版本（和 App 的检查更新同口径，ADR 0009）
 
 let home = NSHomeDirectory()
 var arguments = Array(CommandLine.arguments.dropFirst())
@@ -216,7 +217,33 @@ case "load":
                      SystemLoad.gigabytes(memory.used), SystemLoad.gigabytes(memory.total), pressure))
     }
 
+case "update":
+    let currentText = takeOption("--current") ?? "0.0.0"
+    guard let current = UpdateCheck.Version(currentText) else { print("版本号不对：\(currentText)"); exit(2) }
+    do {
+        let outcome = try await UpdateCheck.check(current: current) { url in
+            var request = URLRequest(url: url, timeoutInterval: 20)
+            request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+            request.setValue("DiskKeeper-dk", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            guard status == 200 else { throw NSError(domain: "HTTP", code: status) }
+            return data
+        }
+        switch outcome {
+        case .upToDate(let latest):
+            print("已是最新：当前 \(current)，GitHub 最新 \(latest)")
+        case .available(let release):
+            print("有新版本 \(release.version)（当前 \(current)）：\(release.pageURL.absoluteString)")
+            print(UpdateCheck.changes(fromNotes: release.notes) ?? "（正文里没有变更列表）")
+        }
+        print("Homebrew 安装：\(UpdateCheck.installedViaHomebrew() ? "是（提示 \(UpdateCheck.brewUpgradeCommand)）" : "否")")
+    } catch {
+        print("检查失败：\(error)")
+        exit(1)
+    }
+
 default:
-    print("用法：dk scan | dk clean | dk composition | dk auto | dk cargo-stale | dk load")
+    print("用法：dk scan | dk clean | dk composition | dk auto | dk cargo-stale | dk load | dk update")
     exit(2)
 }

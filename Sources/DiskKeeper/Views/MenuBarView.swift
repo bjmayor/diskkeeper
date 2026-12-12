@@ -82,6 +82,15 @@ struct MenuBarPanel: View {
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
             }
+            if let release = model.updater.visibleUpdate {
+                Button {
+                    model.updater.present(release)
+                } label: {
+                    Label(L("新版本 \(release.version.description) 可用", "Version \(release.version.description) available"),
+                          systemImage: "arrow.down.circle")
+                }
+                .buttonStyle(.borderless)
+            }
             HStack {
                 Button(L("打开磁盘管家", "Open DiskKeeper")) { open() }
                 Spacer()

@@ -7,7 +7,7 @@
 # 签名：钥匙串里有 "Developer ID Application" 证书就用它（或用 SIGN_ID 指定），没有就 ad-hoc 签名。
 # 公证：设置了 NOTARY_KEY（App Store Connect API 私钥 .p8 路径）、NOTARY_KEY_ID、NOTARY_ISSUER 就公证并 staple；NOTARIZE=0 跳过。
 #       本机可以把这几个变量写进 scripts/local.env（不进 git）。
-# 版本：VERSION 环境变量（Release 工作流用标签），默认取 packaging/Info.plist。
+# 版本：VERSION 环境变量（Release 工作流用标签），默认取最近的 v 标签，没有标签才用 packaging/Info.plist。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ -f scripts/local.env ]] && source scripts/local.env
@@ -17,6 +17,7 @@ LANGS="en zh-Hans zh-Hant ja ko de fr es pt-BR it"
 PB=/usr/libexec/PlistBuddy
 SIGN_ID=${SIGN_ID:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: [^"]*\)".*/\1/p' | head -1)}
 NOTARIZE=${NOTARIZE:-1}
+VERSION=${VERSION:-$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null | sed 's/^v//' || true)}
 [[ -n "${NOTARY_KEY:-}" && -n "$SIGN_ID" ]] || NOTARIZE=0
 
 case "$VARIANT" in

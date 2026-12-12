@@ -14,6 +14,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # 要找上一个标签，生成变更列表
       # 用仓库 Secrets 里的 Developer ID 证书签名并公证；没配 Secrets 就只做 ad-hoc 签名
       - name: 导入签名证书
         env:
@@ -53,10 +55,29 @@ jobs:
       - run: swift test
       - name: 打包
         run: VERSION="${GITHUB_REF_NAME#v}" scripts/package.sh direct
+      # 正文最前面是上个标签以来的提交标题，单独一行 --- 之后是固定的安装说明。
+      # App 的检查更新只显示 --- 之前的部分（UpdateCheck.changes），改格式要一起改。
+      - name: 生成更新说明
+        run: |
+          PREV=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          {
+            echo "## 更新内容 / Changes"
+            echo
+            if [ -n "$PREV" ]; then
+              git log --no-merges --pretty='- %s' "$PREV..$GITHUB_REF_NAME"
+            else
+              echo "- First release"
+            fi
+            echo
+            echo "---"
+            echo
+            cat .github/release-notes.md
+          } > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
       - name: 发布
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" build/direct/*.dmg \
             --title "DiskKeeper $GITHUB_REF_NAME" \
-            --notes-file .github/release-notes.md
+            --notes-file "$RUNNER_TEMP/notes.md"

@@ -34,6 +34,7 @@ brew install --cask bjmayor/tap/diskkeeper
 - **开发者模块**（只在检测到时出现）：项目构建产物（node_modules、target、.build、DerivedData 等，只认带标记文件且没被 git 跟踪的；正在开发的 Rust 项目会单独找出版本号 / 依赖变化后留下、已经没人用的旧构建副本）、Xcode、模拟器、Docker（卷 / 镜像归属到 compose 项目，正在用的只展示不清）、Homebrew / npm / pnpm / Cargo / Go / Gradle / pip / uv 等缓存。
 - **菜单栏常驻**：显示剩余空间，面板里有预测、本周增长和一键清理，顺带看一眼 CPU / 内存；空间不足时提醒（每天最多一次）。
 - **自动清理**（默认关闭）：空间低于阈值时或每周一次，只清"安全"级的可重建缓存；正在运行的应用的缓存会跳过；可选"先通知我确认"。
+- **检查更新**：菜单「DiskKeeper → 检查更新…」，另外每天自动查一次（设置里可关）。有新版只提醒并给出下载页（Homebrew 安装的提示 `brew upgrade --cask diskkeeper`），不会自动下载安装。
 
 ## 安全
 
@@ -44,6 +45,7 @@ brew install --cask bjmayor/tap/diskkeeper
 - 大文件、重复文件、安装包是移到废纸篓，不是直接删除。
 - 每次清理都写历史（`~/Library/Application Support/DiskKeeper/`），记录预计和实际释放的空间。
 - 没给"完全磁盘访问权限"时，受保护的位置一律不读，所以不会连续弹权限框。给了权限能看到更多（如废纸篓、部分系统数据）。
+- 唯一的联网是检查更新：向 GitHub 查询最新的版本号（`api.github.com`），不发送任何磁盘数据或个人信息；设置里可以关掉自动检查。
 
 尽管如此，本软件**按现状提供，不附带任何担保**（见 [LICENSE](LICENSE)）。清理前请看一眼列表。
 
@@ -104,6 +106,7 @@ brew install --cask bjmayor/tap/diskkeeper
   - Homebrew, npm, pnpm, Cargo, Go, Gradle, pip and uv caches.
 - **Menu bar**: shows free space, the forecast, this week's growth and one-click cleaning, plus a glance at CPU and memory. Low-space alerts come at most once a day.
 - **Automatic cleanup** (off by default): runs when space drops below your threshold, or weekly. It only cleans *safe* rebuildable caches, skips caches of running apps, and can notify you first.
+- **Update check**: *DiskKeeper → Check for Updates…*, plus an automatic daily check (can be turned off in Settings). New versions are announced with a link to the download page (or `brew upgrade --cask diskkeeper` for Homebrew installs); nothing is downloaded or installed automatically.
 
 ### Safety
 
@@ -112,6 +115,7 @@ brew install --cask bjmayor/tap/diskkeeper
 - Large files, duplicates and installers go to the Trash; nothing in those modules is permanently deleted.
 - Every run is logged in `~/Library/Application Support/DiskKeeper/`.
 - Without Full Disk Access, protected locations are skipped entirely, so you won't get a storm of permission prompts.
+- The only network access is the update check: it asks GitHub (`api.github.com`) for the latest version number and sends no disk data or personal information. The automatic check can be turned off in Settings.
 
 Provided **as is, without warranty** (see [LICENSE](LICENSE)). Please glance at the list before cleaning.
 
