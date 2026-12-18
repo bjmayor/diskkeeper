@@ -8,7 +8,7 @@ import Foundation
 //   dk clean (--safe | --rule ID ... | --item ID ...) [--roots a,b] [--yes]
 //   dk auto  只列出自动清理此刻会清哪些（不执行）
 //   dk cargo-stale <target 目录> [--min-age 秒]   只列出过期的 Cargo 构建单元（不删）
-//   dk load  读一次 CPU / 内存（和菜单栏面板同口径，用来对照活动监视器）
+//   dk load  读一次 CPU / 负载 / 内存 / 交换空间（和菜单栏面板同口径，用来对照 top、sysctl vm.swapusage）
 //   dk update [--current 版本]   查一次 GitHub 上的最新版本（和 App 的检查更新同口径，ADR 0009）
 
 let home = NSHomeDirectory()
@@ -211,10 +211,21 @@ case "load":
     if let after = SystemLoad.readCPUTicks(), let usage = SystemLoad.cpuUsage(from: before, to: after) {
         print("CPU  \(Int((usage * 100).rounded()))%（1 秒内，全部核心平均）")
     }
+    if let load = SystemLoad.readLoadAverage() {
+        let cores = SystemLoad.coreCount
+        print(String(format: "负载 %.1f / %.1f / %.1f（1 / 5 / 15 分钟），%d 核，1 分钟是核心数的 %.1f 倍，%@",
+                     load.one, load.five, load.fifteen, cores, SystemLoad.loadRatio(load, cores: cores),
+                     "\(SystemLoad.loadSeverity(load, cores: cores))"))
+    }
     if let memory = SystemLoad.readMemory() {
         let pressure = memory.pressure.map { "\($0)" } ?? "未知"
         print(String(format: "内存 %.2f / %.0f GB（1024 进制），压力 %@",
                      SystemLoad.gigabytes(memory.used), SystemLoad.gigabytes(memory.total), pressure))
+    }
+    if let swap = SystemLoad.readSwap() {
+        let severity = SystemLoad.swapSeverity(used: swap.used, physicalMemory: Int64(clamping: ProcessInfo.processInfo.physicalMemory))
+        print(String(format: "交换 已用 %.2f GB（系统当前分配 %.2f GB），%@",
+                     SystemLoad.gigabytes(swap.used), SystemLoad.gigabytes(swap.total), "\(severity)"))
     }
 
 case "update":

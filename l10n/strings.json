@@ -8,6 +8,14 @@
   ]
  },
  {
+  "key": "%@ GB used",
+  "en": "{used} GB used",
+  "zh": "已用 {used} GB",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
   "key": "%@ can be safely freed",
   "en": "{Bytes.format(model.safeBytes)} can be safely freed",
   "zh": "可安全释放 {Bytes.format(model.safeBytes)}",
@@ -205,6 +213,14 @@
   "zh": "{Int(days / 365)} 年前",
   "files": [
    "Sources/DiskKeeperCore/Rules/CleanRule.swift"
+  ]
+ },
+ {
+  "key": "1 / 5 / 15 min: %@ / %@ / %@, %@ cores",
+  "en": "1 / 5 / 15 min: {one} / {five} / {fifteen}, {cores} cores",
+  "zh": "1 / 5 / 15 分钟：{one} / {five} / {fifteen}，{cores} 核",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {
@@ -1031,6 +1047,14 @@
   ]
  },
  {
+  "key": "Elevated",
+  "en": "Elevated",
+  "zh": "偏高",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
+  ]
+ },
+ {
   "key": "Elevated pressure",
   "en": "Elevated pressure",
   "zh": "压力偏高",
@@ -1197,6 +1221,14 @@
   "files": [
    "Sources/DiskKeeper/Views/MenuBarView.swift",
    "Sources/DiskKeeper/Views/OverviewView.swift"
+  ]
+ },
+ {
+  "key": "High",
+  "en": "High",
+  "zh": "很高",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {
@@ -1413,6 +1445,14 @@
   "zh": "版本号、依赖或编译器变了之后留下的旧副本，当前的构建都不再用它们；正在编译时自动跳过",
   "files": [
    "Sources/DiskKeeperCore/Rules/ProjectArtifactsRule.swift"
+  ]
+ },
+ {
+  "key": "Load",
+  "en": "Load",
+  "zh": "负载",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {
@@ -2304,6 +2344,14 @@
   "zh": "仓库共 {Bytes.format(size.bytes)}，实际释放会少一些",
   "files": [
    "Sources/DiskKeeperCore/Rules/ToolCacheRules.swift"
+  ]
+ },
+ {
+  "key": "Swap",
+  "en": "Swap",
+  "zh": "交换空间",
+  "files": [
+   "Sources/DiskKeeper/Views/MenuBarView.swift"
   ]
  },
  {

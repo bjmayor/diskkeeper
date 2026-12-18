@@ -32,7 +32,7 @@ brew install --cask bjmayor/tap/diskkeeper
 - **重复文件**：按大小 → 头尾哈希 → 全文 SHA-256 找出完全相同的文件；每组至少保留一份；APFS 克隆会标出"删了也不省空间"。
 - **iPhone 备份**、**应用缓存与日志**。
 - **开发者模块**（只在检测到时出现）：项目构建产物（node_modules、target、.build、DerivedData 等，只认带标记文件且没被 git 跟踪的；正在开发的 Rust 项目会单独找出版本号 / 依赖变化后留下、已经没人用的旧构建副本）、Xcode、模拟器、Docker（卷 / 镜像归属到 compose 项目，正在用的只展示不清）、Homebrew / npm / pnpm / Cargo / Go / Gradle / pip / uv 等缓存。
-- **菜单栏常驻**：显示剩余空间，面板里有预测、本周增长和一键清理，顺带看一眼 CPU / 内存；空间不足时提醒（每天最多一次）。
+- **菜单栏常驻**：显示剩余空间，面板里有预测、本周增长和一键清理，顺带看一眼 CPU、负载、内存和交换空间（机器卡但 CPU 不高时，看负载和交换）；空间不足时提醒（每天最多一次）。
 - **自动清理**（默认关闭）：空间低于阈值时或每周一次，只清"安全"级的可重建缓存；正在运行的应用的缓存会跳过；可选"先通知我确认"。
 - **检查更新**：菜单「DiskKeeper → 检查更新…」，另外每天自动查一次（设置里可关）。有新版只提醒并给出下载页（Homebrew 安装的提示 `brew upgrade --cask diskkeeper`），不会自动下载安装。
 
@@ -104,7 +104,7 @@ brew install --cask bjmayor/tap/diskkeeper
   - Xcode and simulators;
   - Docker, with volumes and images attributed to their compose projects; anything in use is shown but never cleaned;
   - Homebrew, npm, pnpm, Cargo, Go, Gradle, pip and uv caches.
-- **Menu bar**: shows free space, the forecast, this week's growth and one-click cleaning, plus a glance at CPU and memory. Low-space alerts come at most once a day.
+- **Menu bar**: shows free space, the forecast, this week's growth and one-click cleaning, plus a glance at CPU, load, memory and swap (when the Mac feels slow but CPU looks fine, check load and swap). Low-space alerts come at most once a day.
 - **Automatic cleanup** (off by default): runs when space drops below your threshold, or weekly. It only cleans *safe* rebuildable caches, skips caches of running apps, and can notify you first.
 - **Update check**: *DiskKeeper → Check for Updates…*, plus an automatic daily check (can be turned off in Settings). New versions are announced with a link to the download page (or `brew upgrade --cask diskkeeper` for Homebrew installs); nothing is downloaded or installed automatically.
 

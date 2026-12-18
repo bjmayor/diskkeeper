@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-/// CPU / 内存的瞬时读数，只给菜单栏面板展示（ADR 0008）。不提供任何"释放内存"之类的动作。
+/// CPU / 内存 / 负载 / 交换空间的瞬时读数，只给菜单栏面板展示（ADR 0008、0010）。不提供任何"释放内存"之类的动作。
 public enum SystemLoad {
     // MARK: CPU
 
@@ -72,6 +72,14 @@ public enum SystemLoad {
             default: return nil
             }
         }
+
+        public var severity: Severity {
+            switch self {
+            case .normal: .normal
+            case .warning: .warning
+            case .critical: .critical
+            }
+        }
     }
 
     public struct Memory: Sendable, Equatable {
@@ -111,6 +119,77 @@ public enum SystemLoad {
     /// 内存用 1024 进制（和"关于本机"、活动监视器一致，16 GB 的机器显示 16 而不是 17.2）。
     public static func gigabytes(_ bytes: Int64) -> Double {
         Double(bytes) / 1_073_741_824
+    }
+
+    // MARK: 负载与交换空间（ADR 0010）
+
+    /// 面板上变色的三档：正常 / 偏高 / 很高。负载和交换空间共用。
+    public enum Severity: Sendable, Equatable {
+        case normal, warning, critical
+    }
+
+    /// 1 / 5 / 15 分钟的负载平均值。macOS 上它不只算在跑的线程，
+    /// 也算卡在磁盘 I/O、换页上的线程，所以 CPU 没满时机器照样可能很卡。
+    public struct LoadAverage: Sendable, Equatable {
+        public var one: Double
+        public var five: Double
+        public var fifteen: Double
+
+        public init(one: Double, five: Double, fifteen: Double) {
+            self.one = one
+            self.five = five
+            self.fifteen = fifteen
+        }
+    }
+
+    /// 逻辑核心数（Apple 芯片上是性能核 + 能效核之和）。
+    public static var coreCount: Int { max(1, ProcessInfo.processInfo.activeProcessorCount) }
+
+    /// 1 分钟负载 ÷ 核心数：1 表示刚好每个核心排着一个线程。
+    public static func loadRatio(_ load: LoadAverage, cores: Int) -> Double {
+        load.one / Double(max(1, cores))
+    }
+
+    /// 经验分档，不是系统给的阈值：每核 1 个线程以内正常，1–2 倍偏高，2 倍以上很高。
+    /// 只看 1 分钟值；5 / 15 分钟只用来展示趋势。
+    public static func loadSeverity(_ load: LoadAverage, cores: Int) -> Severity {
+        let ratio = loadRatio(load, cores: cores)
+        if ratio >= 2 { return .critical }
+        if ratio >= 1 { return .warning }
+        return .normal
+    }
+
+    public static func readLoadAverage() -> LoadAverage? {
+        var samples = [Double](repeating: 0, count: 3)
+        guard getloadavg(&samples, 3) == 3 else { return nil }
+        return LoadAverage(one: samples[0], five: samples[1], fifteen: samples[2])
+    }
+
+    public struct Swap: Sendable, Equatable {
+        public var used: Int64
+        /// 系统当前已分配的交换文件总量。macOS 的交换文件按需增减，不是固定容量，所以面板只展示"已用"。
+        public var total: Int64
+
+        public init(used: Int64, total: Int64) {
+            self.used = used
+            self.total = total
+        }
+    }
+
+    /// 经验分档：已用交换空间占物理内存 15% 以上偏高，30% 以上很高。
+    /// 按占比而不是绝对值，8 GB 的机器常年用 1–2 GB 交换是正常的。
+    public static func swapSeverity(used: Int64, physicalMemory: Int64) -> Severity {
+        guard physicalMemory > 0 else { return .normal }
+        if used * 100 >= physicalMemory * 30 { return .critical }
+        if used * 100 >= physicalMemory * 15 { return .warning }
+        return .normal
+    }
+
+    public static func readSwap() -> Swap? {
+        var usage = xsw_usage()
+        var length = MemoryLayout<xsw_usage>.size
+        guard sysctlbyname("vm.swapusage", &usage, &length, nil, 0) == 0 else { return nil }
+        return Swap(used: Int64(clamping: usage.xsu_used), total: Int64(clamping: usage.xsu_total))
     }
 
     // MARK: 私有

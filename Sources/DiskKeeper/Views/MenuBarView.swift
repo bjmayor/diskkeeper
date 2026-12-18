@@ -111,11 +111,14 @@ struct MenuBarPanel: View {
     }
 }
 
-/// 面板里的 CPU / 内存（ADR 0008）。只在面板打开时每 2 秒读一次，关掉面板 .task 取消，不常驻采样。
+/// 面板里的 CPU / 负载 / 内存 / 交换空间（ADR 0008、0010）。只在面板打开时每 2 秒读一次，关掉面板 .task 取消，不常驻采样。
 struct SystemLoadSection: View {
     @State private var lastTicks: SystemLoad.CPUTicks?
     @State private var cpuHistory: [Double] = []
+    @State private var load: SystemLoad.LoadAverage?
+    @State private var loadHistory: [Double] = []
     @State private var memory: SystemLoad.Memory?
+    @State private var swap: SystemLoad.Swap?
 
     private static let historyLength = 30
 
@@ -131,12 +134,13 @@ struct SystemLoadSection: View {
                     .monospacedDigit()
                     .frame(width: 40, alignment: .trailing)
             }
+            loadRow
             HStack {
                 Label(L("内存", "Memory"), systemImage: "memorychip")
                 Spacer()
                 if let memory {
                     if let pressure = memory.pressure {
-                        Text(pressureText(pressure)).font(.caption).foregroundStyle(pressureColor(pressure))
+                        Text(pressureText(pressure)).font(.caption).foregroundStyle(color(pressure.severity))
                     }
                     Text(String(format: "%.1f / %.0f GB",
                                 SystemLoad.gigabytes(memory.used), SystemLoad.gigabytes(memory.total)))
@@ -145,10 +149,13 @@ struct SystemLoadSection: View {
                     Text("—")
                 }
             }
+            swapRow
         }
         .task {
             lastTicks = SystemLoad.readCPUTicks()
             memory = SystemLoad.readMemory()
+            swap = SystemLoad.readSwap()
+            appendLoad()
             // 第一次隔 0.5 秒就出 CPU 数，之后每 2 秒
             var interval = Duration.milliseconds(500)
             while !Task.isCancelled {
@@ -159,8 +166,71 @@ struct SystemLoadSection: View {
         }
     }
 
+    /// 负载 = 1 分钟负载平均值 ÷ 核心数（1× 表示每个核心刚好排着一个线程）。
+    /// 负载平均值把卡在磁盘 I/O、换页上的线程也算进去，CPU 没满时也能看出机器在排队。
+    private var loadRow: some View {
+        let severity = load.map { SystemLoad.loadSeverity($0, cores: SystemLoad.coreCount) } ?? .normal
+        // 折线以"核心数的 2 倍"为满格，超过的话按历史最大值缩放，免得顶到头后看不出起伏
+        let scale = max(2, loadHistory.max() ?? 2)
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack {
+                Label(L("负载", "Load"), systemImage: "gauge.with.dots.needle.50percent")
+                Spacer()
+                if severity != .normal {
+                    Text(severityText(severity)).font(.caption).foregroundStyle(color(severity))
+                }
+                Sparkline(values: loadHistory.map { $0 / scale })
+                    .stroke(severity == .normal ? Color.accentColor : color(severity), lineWidth: 1.2)
+                    .frame(width: 70, height: 14)
+                Text(loadHistory.last.map { String(format: "%.1f×", $0) } ?? "—")
+                    .monospacedDigit()
+                    .foregroundStyle(severity == .normal ? Color.primary : color(severity))
+                    .frame(width: 48, alignment: .trailing)
+            }
+            if let load {
+                let one = String(format: "%.1f", load.one), five = String(format: "%.1f", load.five)
+                let fifteen = String(format: "%.1f", load.fifteen), cores = SystemLoad.coreCount
+                Text(L("1 / 5 / 15 分钟：\(one) / \(five) / \(fifteen)，\(cores) 核",
+                       "1 / 5 / 15 min: \(one) / \(five) / \(fifteen), \(cores) cores"))
+                    .font(.caption).foregroundStyle(.secondary).monospacedDigit()
+            }
+        }
+    }
+
+    /// 交换空间只展示"已用"：macOS 的交换文件按需增减，总量不是固定容量。
+    /// 内存压力显示正常时，交换空间已经很大，照样会卡。
+    private var swapRow: some View {
+        let severity = swap.map {
+            SystemLoad.swapSeverity(used: $0.used, physicalMemory: Int64(clamping: ProcessInfo.processInfo.physicalMemory))
+        } ?? .normal
+        return HStack {
+            Label(L("交换空间", "Swap"), systemImage: "arrow.left.arrow.right")
+            Spacer()
+            if let swap {
+                if severity != .normal {
+                    Text(severityText(severity)).font(.caption).foregroundStyle(color(severity))
+                }
+                let used = String(format: "%.1f", SystemLoad.gigabytes(swap.used))
+                Text(L("已用 \(used) GB", "\(used) GB used"))
+                    .monospacedDigit()
+                    .foregroundStyle(severity == .normal ? Color.primary : color(severity))
+            } else {
+                Text("—")
+            }
+        }
+    }
+
+    private func appendLoad() {
+        load = SystemLoad.readLoadAverage()
+        guard let load else { return }
+        loadHistory.append(SystemLoad.loadRatio(load, cores: SystemLoad.coreCount))
+        if loadHistory.count > Self.historyLength { loadHistory.removeFirst(loadHistory.count - Self.historyLength) }
+    }
+
     private func sample() {
         memory = SystemLoad.readMemory()
+        swap = SystemLoad.readSwap()
+        appendLoad()
         guard let ticks = SystemLoad.readCPUTicks() else { return }
         if let lastTicks, let usage = SystemLoad.cpuUsage(from: lastTicks, to: ticks) {
             cpuHistory.append(usage)
@@ -177,8 +247,16 @@ struct SystemLoadSection: View {
         }
     }
 
-    private func pressureColor(_ pressure: SystemLoad.Pressure) -> Color {
-        switch pressure {
+    private func severityText(_ severity: SystemLoad.Severity) -> String {
+        switch severity {
+        case .normal: ""
+        case .warning: L("偏高", "Elevated")
+        case .critical: L("很高", "High")
+        }
+    }
+
+    private func color(_ severity: SystemLoad.Severity) -> Color {
+        switch severity {
         case .normal: .secondary
         case .warning: .orange
         case .critical: .red
